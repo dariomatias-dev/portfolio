@@ -143,3 +143,45 @@ describe("content labels in messages", () => {
     for (const l of layers) expect(labels.techLayers).toHaveProperty(l.id);
   });
 });
+
+describe("translated copy", () => {
+  const pt = getContent("pt");
+
+  it.each(locales.filter((l) => l !== "pt"))(
+    "%s translates the profile role",
+    (locale) => {
+      expect(getContent(locale).profile.role).not.toBe(pt.profile.role);
+    },
+  );
+
+  it.each(locales)("%s keeps the same list lengths as pt", (locale) => {
+    const content = getContent(locale);
+    const shape = (c: typeof pt) => ({
+      cycleProof: c.cycle.map((p) => p.proof.length),
+      projects: c.projects.map((p) => [
+        p.features?.length ?? 0,
+        p.caseStudy?.decisions.length ?? 0,
+        p.caseStudy?.challenges.length ?? 0,
+        p.caseStudy?.result.length ?? 0,
+      ]),
+      timeline: c.timeline.map((m) => [m.text.length, m.tags.length]),
+      technologies: c.technologies.map((t) => [
+        t.tags.length,
+        Boolean(t.usage),
+      ]),
+      quotes: c.quotes.length,
+    });
+
+    expect(shape(content)).toEqual(shape(pt));
+  });
+
+  it.each(locales)(
+    "%s keeps the bold markers of pt in the timeline",
+    (locale) => {
+      const bold = (c: typeof pt) =>
+        c.timeline.map((m) => m.text.map((p) => p.split("**").length));
+
+      expect(bold(getContent(locale))).toEqual(bold(pt));
+    },
+  );
+});

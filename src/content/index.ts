@@ -2,6 +2,8 @@ import type { Locale } from "@/i18n/locales";
 
 import { areas, cyclePhases, layers, stats } from "./about";
 import { experience, timelineYears } from "./career";
+import { en } from "./copy/en";
+import { es } from "./copy/es";
 import { pt } from "./copy/pt";
 import { packages, references } from "./open-source";
 import { profile } from "./profile";
@@ -9,7 +11,7 @@ import { projects } from "./projects";
 import { technologies } from "./technologies";
 import type { ContentCopy } from "./types";
 
-const copies: Record<Locale, ContentCopy> = { pt, en: pt, es: pt };
+const copies: Record<Locale, ContentCopy> = { en, pt, es };
 
 /** All content for a locale: neutral data merged with its translated copy. */
 export function getContent(locale: Locale) {
