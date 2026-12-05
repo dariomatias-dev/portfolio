@@ -1,0 +1,116 @@
+import { expect, test } from "./fixtures";
+
+const locales = [
+  { locale: "en", lang: "en", role: "Full Cycle Developer" },
+  { locale: "pt", lang: "pt-BR", role: "Desenvolvedor Full Cycle" },
+  { locale: "es", lang: "es", role: "Desarrollador Full Cycle" },
+] as const;
+
+const site = "https://dariomatias-dev.com";
+
+test.describe("locale detection", () => {
+  for (const { browserLocale, expected } of [
+    { browserLocale: "pt-BR", expected: "/pt" },
+    { browserLocale: "es-ES", expected: "/es" },
+    { browserLocale: "en-US", expected: "/en" },
+    { browserLocale: "fr-FR", expected: "/en" },
+  ]) {
+    test(`redirects / to ${expected} for a ${browserLocale} browser`, async ({
+      browser,
+    }) => {
+      const context = await browser.newContext({ locale: browserLocale });
+      const page = await context.newPage();
+
+      await page.goto("/");
+
+      await expect(page).toHaveURL(new RegExp(`${expected}$`));
+      await context.close();
+    });
+  }
+});
+
+for (const { locale, lang, role } of locales) {
+  test.describe(`/${locale}`, () => {
+    test("renders in its language", async ({ page }) => {
+      await page.goto(`/${locale}`);
+
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Dário Matias" }),
+      ).toBeVisible();
+      await expect(page.getByText(role, { exact: true })).toBeVisible();
+      await expect(page).toHaveTitle(`Dário Matias | ${role}`);
+    });
+
+    test("declares its canonical URL and every alternate", async ({ page }) => {
+      await page.goto(`/${locale}`);
+
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        `${site}/${locale}`,
+      );
+      for (const [hreflang, path] of [
+        ["en", "/en"],
+        ["pt-BR", "/pt"],
+        ["es", "/es"],
+        ["x-default", "/en"],
+      ]) {
+        await expect(
+          page.locator(`link[rel="alternate"][hreflang="${hreflang}"]`),
+        ).toHaveAttribute("href", `${site}${path}`);
+      }
+    });
+
+    test("has no detectable accessibility violations", async ({
+      page,
+      makeAxeBuilder,
+    }) => {
+      await page.goto(`/${locale}`);
+
+      const results = await makeAxeBuilder().analyze();
+
+      expect(results.violations).toEqual([]);
+    });
+  });
+}
+
+test.describe("not found", () => {
+  test("shows the localized page for unknown paths", async ({ page }) => {
+    const response = await page.goto("/pt/caminho-inexistente");
+
+    expect(response?.status()).toBe(404);
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Esta etapa ficou fora do ciclo.",
+    );
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      /noindex/,
+    );
+  });
+
+  test("links back to the home page of the same locale", async ({ page }) => {
+    await page.goto("/es/no-existe");
+
+    await page.getByRole("link", { name: "Volver al inicio" }).click();
+
+    await expect(page).toHaveURL(/\/es$/);
+  });
+
+  test("treats unsupported locales as unknown paths", async ({ page }) => {
+    const response = await page.goto("/fr");
+
+    expect(response?.status()).toBe(404);
+  });
+});
+
+test.describe("sitemap", () => {
+  test("lists every locale with its alternates", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+
+    for (const path of ["/en", "/pt", "/es"])
+      expect(xml).toContain(`<loc>${site}${path}</loc>`);
+    expect(xml).toContain(`hreflang="pt-BR"`);
+    expect(xml).toContain(`hreflang="x-default"`);
+  });
+});
