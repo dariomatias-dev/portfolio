@@ -5,3 +5,6 @@ coverage
 pnpm-lock.yaml
 next-env.d.ts
 public
+test-results
+playwright-report
+blob-report
