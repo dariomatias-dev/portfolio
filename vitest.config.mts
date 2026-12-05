@@ -9,11 +9,17 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
     restoreMocks: true,
+    server: { deps: { inline: ["next-intl"] } },
     unstubGlobals: true,
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/**/*.test.{ts,tsx}", "src/app/**"],
+      exclude: [
+        "src/**/*.test.{ts,tsx}",
+        "src/app/**",
+        "src/proxy.ts",
+        "src/**/*.d.ts",
+      ],
       thresholds: {
         perFile: true,
         lines: 80,

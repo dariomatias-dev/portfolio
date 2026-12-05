@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "description": "Full cycle developer from Paraíba, Brazil. From understanding the problem to shipping and evolving it: web and mobile products, APIs and open source packages with Next.js, Flutter, Spring Boot and Go.",
+    "keywords": [
+      "Dário Matias",
+      "Full Cycle Developer",
+      "Full Stack Developer",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Flutter",
+      "Dart",
+      "Spring Boot",
+      "Go",
+      "Portfolio"
+    ]
+  },
+  "layout": {
+    "skipToContent": "Skip to content"
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "title": "This step fell outside the cycle.",
+    "description": "The address you opened does not exist or has moved.",
+    "backHome": "Back to home"
+  },
+  "content": {
+    "categories": {
+      "all": "All",
+      "web": "Web",
+      "mobile": "Mobile",
+      "backend": "Backend"
+    },
+    "techLayers": {
+      "all": "All",
+      "interface": "Interface",
+      "mobile": "Mobile",
+      "services": "Services",
+      "data": "Data",
+      "infra": "Infra"
+    },
+    "liveLinks": {
+      "googlePlay": "Google Play",
+      "site": "Website",
+      "visit": "Visit",
+      "play": "Play"
+    },
+    "shotSources": {
+      "googlePlay": "Google Play",
+      "app": "App",
+      "landingPage": "Landing page",
+      "site": "Website",
+      "github": "GitHub"
+    },
+    "statuses": {
+      "professional": "Professional",
+      "closedBeta": "Closed beta",
+      "live": "Live",
+      "published": "Published"
+    },
+    "contracts": {
+      "contractor": "Contractor",
+      "internship": "Internship"
+    }
+  }
+}

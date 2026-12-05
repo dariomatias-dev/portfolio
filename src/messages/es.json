@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "description": "Desarrollador full cycle de Paraíba, Brasil. Desde entender el problema hasta publicarlo y hacerlo evolucionar: productos web y móviles, APIs y paquetes open source con Next.js, Flutter, Spring Boot y Go.",
+    "keywords": [
+      "Dário Matias",
+      "Desarrollador Full Cycle",
+      "Desarrollador Full Stack",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Flutter",
+      "Dart",
+      "Spring Boot",
+      "Go",
+      "Portafolio"
+    ]
+  },
+  "layout": {
+    "skipToContent": "Saltar al contenido"
+  },
+  "notFound": {
+    "metaTitle": "Página no encontrada",
+    "title": "Esta etapa quedó fuera del ciclo.",
+    "description": "La dirección que abriste no existe o fue movida.",
+    "backHome": "Volver al inicio"
+  },
+  "content": {
+    "categories": {
+      "all": "Todos",
+      "web": "Web",
+      "mobile": "Móvil",
+      "backend": "Backend"
+    },
+    "techLayers": {
+      "all": "Todas",
+      "interface": "Interfaz",
+      "mobile": "Móvil",
+      "services": "Servicios",
+      "data": "Datos",
+      "infra": "Infra"
+    },
+    "liveLinks": {
+      "googlePlay": "Google Play",
+      "site": "Sitio",
+      "visit": "Visitar",
+      "play": "Jugar"
+    },
+    "shotSources": {
+      "googlePlay": "Google Play",
+      "app": "App",
+      "landingPage": "Landing page",
+      "site": "Sitio",
+      "github": "GitHub"
+    },
+    "statuses": {
+      "professional": "Profesional",
+      "closedBeta": "Beta cerrada",
+      "live": "En línea",
+      "published": "Publicado"
+    },
+    "contracts": {
+      "contractor": "Contratista",
+      "internship": "Prácticas"
+    }
+  }
+}

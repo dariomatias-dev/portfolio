@@ -1,4 +1,29 @@
 {
+  "metadata": {
+    "description": "Desenvolvedor full cycle da Paraíba. Do entendimento do problema à publicação e evolução: produtos web e mobile, APIs e pacotes open source com Next.js, Flutter, Spring Boot e Go.",
+    "keywords": [
+      "Dário Matias",
+      "Desenvolvedor Full Cycle",
+      "Desenvolvedor Full Stack",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Flutter",
+      "Dart",
+      "Spring Boot",
+      "Go",
+      "Portfólio"
+    ]
+  },
+  "layout": {
+    "skipToContent": "Pular para o conteúdo"
+  },
+  "notFound": {
+    "metaTitle": "Página não encontrada",
+    "title": "Esta etapa ficou fora do ciclo.",
+    "description": "O endereço que você abriu não existe ou foi movido.",
+    "backHome": "Voltar ao início"
+  },
   "content": {
     "categories": {
       "all": "Todos",
