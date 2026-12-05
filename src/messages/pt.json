@@ -1,0 +1,41 @@
+{
+  "content": {
+    "categories": {
+      "all": "Todos",
+      "web": "Web",
+      "mobile": "Mobile",
+      "backend": "Backend"
+    },
+    "techLayers": {
+      "all": "Todas",
+      "interface": "Interface",
+      "mobile": "Mobile",
+      "services": "Serviços",
+      "data": "Dados",
+      "infra": "Infra"
+    },
+    "liveLinks": {
+      "googlePlay": "Google Play",
+      "site": "Site",
+      "visit": "Acessar",
+      "play": "Jogar"
+    },
+    "shotSources": {
+      "googlePlay": "Google Play",
+      "app": "App",
+      "landingPage": "Landing page",
+      "site": "Site",
+      "github": "GitHub"
+    },
+    "statuses": {
+      "professional": "Profissional",
+      "closedBeta": "Beta fechado",
+      "live": "No ar",
+      "published": "Publicado"
+    },
+    "contracts": {
+      "contractor": "PJ",
+      "internship": "Estágio"
+    }
+  }
+}
