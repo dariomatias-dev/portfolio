@@ -221,6 +221,19 @@
     "semester": "{current, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} of {total} semesters",
     "milestones": "Milestones by year"
   },
+  "contact": {
+    "title": "Contact: have an idea? Let's talk.",
+    "bandA": "Have an idea?",
+    "bandB": "Let's talk",
+    "ring": "Write an email",
+    "send": "Send an email to {email}",
+    "text": "Opportunities, projects or just a good conversation about product, web, mobile or backend. I reply by email.",
+    "copy": "Copy email",
+    "copied": "Copied",
+    "announcement": "Email copied to the clipboard",
+    "profiles": "Profiles",
+    "now": "Now,"
+  },
   "header": {
     "available": "Open to conversations and opportunities",
     "mainNav": "Main",

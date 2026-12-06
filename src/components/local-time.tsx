@@ -12,7 +12,13 @@ import { hourIn, hoursAhead, isNight } from "@/lib/time";
  * The tooltip tells visitors abroad how far ahead or behind he is, and
  * whether it is working hours there, so they know when to expect a reply.
  */
-export function LocalTime({ showPlace = true }: { showPlace?: boolean }) {
+export function LocalTime({
+  showPlace = true,
+  prefix,
+}: {
+  showPlace?: boolean;
+  prefix?: string;
+}) {
   const t = useTranslations("localTime");
   const locale = useLocale();
   const [now, setNow] = useState<Date | null>(null);
@@ -56,6 +62,7 @@ export function LocalTime({ showPlace = true }: { showPlace?: boolean }) {
       className="inline-flex items-center gap-1.5 tabular-nums"
       title={title}
     >
+      {prefix && <>{prefix} </>}
       {showPlace && <>{t("place")} ·</>}{" "}
       <time suppressHydrationWarning>{time}</time> GMT−3
       {now && (

@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { LiveDataProvider } from "@/components/live-data";
 import { About } from "@/components/sections/about";
+import { Contact } from "@/components/sections/contact";
 import { Cycle } from "@/components/sections/cycle";
 import { Hero } from "@/components/sections/hero";
 import { OpenSource } from "@/components/sections/open-source";
@@ -55,6 +56,7 @@ export function Home({
           <OpenSource />
           <Timeline />
           <Tape words={tapeTechnologies} />
+          <Contact />
         </Suspense>
       </main>
       <Footer />

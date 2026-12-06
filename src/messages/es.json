@@ -226,6 +226,19 @@
     "semester": "{current}.º de {total} semestres",
     "milestones": "Hitos por año"
   },
+  "contact": {
+    "title": "Contacto: ¿tienes una idea? Hablemos.",
+    "bandA": "¿Tienes una idea?",
+    "bandB": "Hablemos",
+    "ring": "Escribir correo",
+    "send": "Enviar un correo a {email}",
+    "text": "Oportunidades, proyectos o solo una buena conversación sobre producto, web, móvil o backend. Respondo por correo.",
+    "copy": "Copiar correo",
+    "copied": "Copiado",
+    "announcement": "Correo copiado al portapapeles",
+    "profiles": "Perfiles",
+    "now": "Ahora,"
+  },
   "header": {
     "available": "Abierto a conversaciones y oportunidades",
     "mainNav": "Principal",

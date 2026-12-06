@@ -221,6 +221,19 @@
     "semester": "{current}º de {total} semestres",
     "milestones": "Marcos por ano"
   },
+  "contact": {
+    "title": "Contato: tem uma ideia? Vamos conversar.",
+    "bandA": "Tem uma ideia?",
+    "bandB": "Vamos conversar",
+    "ring": "Escrever e-mail",
+    "send": "Enviar e-mail para {email}",
+    "text": "Oportunidades, projetos ou só uma boa conversa sobre produto, web, mobile ou backend. Respondo por e-mail.",
+    "copy": "Copiar e-mail",
+    "copied": "Copiado",
+    "announcement": "E-mail copiado para a área de transferência",
+    "profiles": "Perfis",
+    "now": "Agora,"
+  },
   "header": {
     "available": "Aberto a conversas e oportunidades",
     "mainNav": "Principal",

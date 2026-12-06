@@ -17,10 +17,30 @@ export const TOP_ID = "top";
 
 /** Public profiles, in display order. Brand names read the same in every locale. */
 export const socials = [
-  { id: "github", label: "GitHub", href: profile.github },
-  { id: "linkedin", label: "LinkedIn", href: profile.linkedin },
-  { id: "pubdev", label: "pub.dev", href: profile.pubdev },
-  { id: "instagram", label: "Instagram", href: profile.instagram },
+  {
+    id: "github",
+    label: "GitHub",
+    href: profile.github,
+    handle: "dariomatias-dev",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: profile.linkedin,
+    handle: "in/dariomatias-dev",
+  },
+  {
+    id: "pubdev",
+    label: "pub.dev",
+    href: profile.pubdev,
+    handle: "dariomatias-dev.com",
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: profile.instagram,
+    handle: "@dariomatias_dev",
+  },
 ] as const;
 
 export type SocialId = (typeof socials)[number]["id"];

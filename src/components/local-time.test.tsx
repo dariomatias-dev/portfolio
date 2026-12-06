@@ -72,6 +72,18 @@ describe("LocalTime", () => {
     expect(clock).not.toHaveTextContent("Areial");
   });
 
+  it("leads with a prefix", async () => {
+    vi.setSystemTime(new Date("2026-12-05T15:30:00Z"));
+    renderWithIntl(<LocalTime prefix="Now," />);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+
+    expect(screen.getByText(/GMT−3/).closest("span")).toHaveTextContent(
+      /^Now, Areial, Brazil · 12:30 GMT−3/,
+    );
+  });
+
   it("refreshes every 15 seconds", async () => {
     await renderAt("2026-12-05T15:30:50Z");
 
