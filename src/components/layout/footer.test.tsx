@@ -2,6 +2,7 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import type * as Motion from "motion/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { LiveDataProvider } from "@/components/live-data";
 import { sectionIds, socials } from "@/content/navigation";
 import { profile } from "@/content/profile";
 import { getContent } from "@/content";
@@ -72,6 +73,44 @@ describe("Footer", () => {
     expect(
       screen.getByRole("link", { name: "Voltar ao topo" }),
     ).toHaveAttribute("href", "#top");
+  });
+
+  it("shows the latest public commit when GitHub answered", () => {
+    renderWithIntl(
+      <LiveDataProvider
+        value={{
+          repos: {},
+          packages: {},
+          fetchedAt: "2026-12-05T15:00:00Z",
+          lastPush: { repo: "portfolio", at: "2026-12-04T15:00:00Z" },
+        }}
+      >
+        <Footer />
+      </LiveDataProvider>,
+      { locale: "pt" },
+    );
+
+    const link = screen.getByRole("link", {
+      name: "portfolio (abre em nova aba)",
+    });
+    expect(link).toHaveAttribute("href", `${profile.github}/portfolio`);
+    const line = link.parentElement!;
+    expect(line).toHaveTextContent(
+      /^Último commit público em 4 de dez\.? de 2026, portfolio/,
+    );
+    expect(line.parentElement).toHaveAttribute(
+      "title",
+      expect.stringContaining("5 de dez"),
+    );
+    expect(screen.queryByText("Feito na Paraíba, Brasil")).toBeNull();
+  });
+
+  it("says where it is made without live data", () => {
+    renderWithIntl(<Footer />);
+
+    expect(screen.getByText("Made in Paraíba, Brazil")).not.toHaveAttribute(
+      "title",
+    );
   });
 
   it("shows the copyright for the current year", () => {

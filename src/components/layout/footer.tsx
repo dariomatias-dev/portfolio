@@ -17,6 +17,7 @@ import {
   IconMail,
   socialIcon,
 } from "@/components/icons";
+import { useFormatDate, useLiveData } from "@/components/live-data";
 import { LocalTime } from "@/components/local-time";
 import { Logo } from "@/components/logo";
 import { getContent, mailto } from "@/content";
@@ -174,6 +175,47 @@ function Signature() {
   );
 }
 
+/** Latest public push on GitHub: a small sign the work is ongoing. */
+function LastCommit() {
+  const t = useTranslations("footer");
+  const tAll = useTranslations();
+  const formatDate = useFormatDate();
+  const { lastPush, fetchedAt } = useLiveData();
+  return (
+    <span
+      className="flex items-center gap-2 text-xs text-muted"
+      title={
+        fetchedAt ? t("synced", { date: formatDate(fetchedAt) }) : undefined
+      }
+    >
+      <span
+        className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent"
+        aria-hidden
+      />
+      {lastPush ? (
+        <span>
+          {t.rich("lastCommit", {
+            date: formatDate(lastPush.at),
+            repo: () => (
+              <a
+                href={`${profile.github}/${lastPush.repo}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-soft underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg"
+              >
+                {lastPush.repo}{" "}
+                <span className="sr-only">{tAll("common.opensInNewTab")}</span>
+              </a>
+            ),
+          })}
+        </span>
+      ) : (
+        t("madeIn")
+      )}
+    </span>
+  );
+}
+
 export function Footer() {
   const t = useTranslations("footer");
   const tSections = useTranslations("sections");
@@ -266,12 +308,8 @@ export function Footer() {
         <span className="text-xs text-muted">
           © {new Date().getFullYear()} {profile.fullName}
         </span>
-        <span className="col-span-2 row-start-2 flex items-center gap-2 text-xs text-muted sm:contents">
-          <span
-            className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent"
-            aria-hidden
-          />
-          {t("madeIn")}
+        <span className="col-span-2 row-start-2 sm:contents">
+          <LastCommit />
         </span>
         <ToTop />
       </div>

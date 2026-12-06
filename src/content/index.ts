@@ -57,6 +57,7 @@ export function getContent(locale: Locale) {
 export type Content = ReturnType<typeof getContent>;
 export type Project = Content["projects"][number];
 export type Technology = Content["technologies"][number];
+export type Package = Content["packages"][number];
 
 export { mailto } from "./profile";
 export { stackIcon } from "./technologies";

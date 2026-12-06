@@ -8,6 +8,7 @@ import { LiveDataProvider } from "@/components/live-data";
 import { About } from "@/components/sections/about";
 import { Cycle } from "@/components/sections/cycle";
 import { Hero } from "@/components/sections/hero";
+import { OpenSource } from "@/components/sections/open-source";
 import { Projects } from "@/components/sections/projects";
 import { Stack } from "@/components/sections/stack";
 import { Tape } from "@/components/tape";
@@ -37,6 +38,7 @@ export function Home({
           <Cycle />
           <Projects initialProject={initialProject} />
           <Stack />
+          <OpenSource />
         </Suspense>
       </main>
       <Footer />

@@ -186,6 +186,23 @@
     "docs": "Documentación",
     "years": "{years, plural, =0 {este año} one {hace # año} other {hace # años}}"
   },
+  "openSource": {
+    "title": "Código abierto",
+    "intro": "Paquetes publicados con documentación, ejemplos y versiones bien definidas. En los repositorios, la idea es enseñar un enfoque, no solo entregar una funcionalidad.",
+    "publisher": "Ver el publisher en pub.dev",
+    "summary": "Código abierto en números",
+    "packages": "Paquetes publicados",
+    "downloads": "Descargas al mes",
+    "likes": "Me gusta en pub.dev",
+    "stars": "Estrellas en GitHub",
+    "starsLabel": "estrellas en GitHub",
+    "viewOn": "Ver en {registry}",
+    "viewOnOf": "{name} en {registry}",
+    "repository": "Repositorio",
+    "repositoryOf": "Repositorio de {name}",
+    "references": "Proyectos de referencia",
+    "repositories": "{count, plural, one {{padded} repositorio} other {{padded} repositorios}}"
+  },
   "header": {
     "available": "Abierto a conversaciones y oportunidades",
     "mainNav": "Principal",
@@ -232,7 +249,9 @@
     "remote": "Remoto",
     "madeIn": "Hecho en Paraíba, Brasil",
     "backToTop": "Volver arriba",
-    "projects": "Proyectos"
+    "projects": "Proyectos",
+    "lastCommit": "Último commit público el {date}, <repo></repo>",
+    "synced": "Estrellas, descargas y commits sincronizados con GitHub y pub.dev el {date}"
   },
   "notFound": {
     "metaTitle": "Página no encontrada",

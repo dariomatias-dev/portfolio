@@ -181,6 +181,23 @@
     "docs": "Documentation",
     "years": "{years, plural, =0 {this year} one {# year ago} other {# years ago}}"
   },
+  "openSource": {
+    "title": "Open source",
+    "intro": "Published packages with documentation, examples and well defined versions. In the repositories, the idea is to teach an approach, not just ship a feature.",
+    "publisher": "See the publisher on pub.dev",
+    "summary": "Open source in numbers",
+    "packages": "Published packages",
+    "downloads": "Downloads per month",
+    "likes": "Likes on pub.dev",
+    "stars": "Stars on GitHub",
+    "starsLabel": "stars on GitHub",
+    "viewOn": "View on {registry}",
+    "viewOnOf": "{name} on {registry}",
+    "repository": "Repository",
+    "repositoryOf": "{name} repository",
+    "references": "Reference projects",
+    "repositories": "{count, plural, one {{padded} repository} other {{padded} repositories}}"
+  },
   "header": {
     "available": "Open to conversations and opportunities",
     "mainNav": "Main",
@@ -227,7 +244,9 @@
     "remote": "Remote",
     "madeIn": "Made in Paraíba, Brazil",
     "backToTop": "Back to top",
-    "projects": "Projects"
+    "projects": "Projects",
+    "lastCommit": "Last public commit on {date}, <repo></repo>",
+    "synced": "Stars, downloads and commits synced with GitHub and pub.dev on {date}"
   },
   "notFound": {
     "metaTitle": "Page not found",
