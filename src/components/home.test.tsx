@@ -11,7 +11,7 @@ vi.mock("next/navigation", () => import("@/test/next-navigation"));
 
 describe("Home", () => {
   it.each(locales)("renders the page shell in %s", (locale) => {
-    renderWithIntl(<Home />, { locale });
+    renderWithIntl(<Home live={{ repos: {}, packages: {} }} />, { locale });
 
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("main")).toHaveAttribute("id", "content");

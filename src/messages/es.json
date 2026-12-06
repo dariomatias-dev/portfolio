@@ -57,6 +57,35 @@
     "scrollCue": "Desliza para<br></br>explorar",
     "scrollTarget": "(sección {section})"
   },
+  "eyebrow": {
+    "position": "Sección {n} de {total}: {label}"
+  },
+  "about": {
+    "title": "Sobre mí",
+    "manifesto": [
+      "Del boceto",
+      "al producto.",
+      "Cada etapa,",
+      "hasta el final."
+    ],
+    "bio": "Soy Dário, desarrollador de Paraíba, Brasil. Acompaño el proyecto de principio a fin: entiendo la necesidad, diseño la solución, la pongo en producción y mantengo lo entregado. <em>Web, móvil y backend trabajando juntos.</em>",
+    "facts": {
+      "focus": "Enfoque",
+      "now": "Hoy",
+      "education": "Formación",
+      "location": "Ubicación",
+      "openSource": "Código abierto"
+    },
+    "focus": "Full Cycle: producto, web, móvil y backend",
+    "openSource": "{count, plural, one {# paquete publicado} other {# paquetes publicados}} en {registries}"
+  },
+  "cycle": {
+    "title": "Un producto no termina en el último commit.",
+    "intro": "Trabajo en el ciclo completo. Seis etapas, cada una con trabajo público que la respalda.",
+    "introMobile": "Seis etapas, cada una con trabajo público que la respalda. Desliza.",
+    "step": "Etapa {n}: {verb}",
+    "steps": "Las seis etapas del ciclo"
+  },
   "header": {
     "available": "Abierto a conversaciones y oportunidades",
     "mainNav": "Principal",

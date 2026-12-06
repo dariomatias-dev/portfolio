@@ -57,6 +57,30 @@
     "scrollCue": "Scroll to<br></br>explore",
     "scrollTarget": "(the {section} section)"
   },
+  "eyebrow": {
+    "position": "Section {n} of {total}: {label}"
+  },
+  "about": {
+    "title": "About me",
+    "manifesto": ["From sketch", "to product.", "Every step,", "to the end."],
+    "bio": "I'm Dário, a developer from Paraíba, Brazil. I follow a project from start to finish: I understand the need, design the solution, put it live and maintain what was delivered. <em>Web, mobile and backend working together.</em>",
+    "facts": {
+      "focus": "Focus",
+      "now": "Now",
+      "education": "Education",
+      "location": "Location",
+      "openSource": "Open source"
+    },
+    "focus": "Full Cycle: product, web, mobile and backend",
+    "openSource": "{count, plural, one {# package published} other {# packages published}} on {registries}"
+  },
+  "cycle": {
+    "title": "A product doesn't end at the last commit.",
+    "intro": "I work across the full cycle. Six steps, each backed by public work that proves it.",
+    "introMobile": "Six steps, each backed by public work that proves it. Swipe.",
+    "step": "Step {n}: {verb}",
+    "steps": "The six steps of the cycle"
+  },
   "header": {
     "available": "Open to conversations and opportunities",
     "mainNav": "Main",
