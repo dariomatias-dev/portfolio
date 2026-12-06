@@ -339,5 +339,19 @@
     "place": "Areial, PB, Brazil",
     "alt": "{name}, {role}",
     "projectAlt": "{project}, a project by {name}"
+  },
+  "eggs": {
+    "hello": "Hello, dev.",
+    "curious": "If you opened the console, we have something in common: curiosity.",
+    "hint": "PS: there is one more secret around here. Think arcade.",
+    "talk": "Let's talk: {email}",
+    "konamiOn": "Blueprint mode on.",
+    "konamiOnText": "Every product starts as a sketch. Repeat the code to leave.",
+    "konamiOff": "Blueprint mode off.",
+    "konamiOffText": "Back to the finished product.",
+    "on": "ON",
+    "off": "OFF",
+    "word": "with curiosity",
+    "away": "See you soon · {name}"
   }
 }

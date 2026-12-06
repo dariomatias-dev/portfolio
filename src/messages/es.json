@@ -344,5 +344,19 @@
     "place": "Areial, PB, Brasil",
     "alt": "{name}, {role}",
     "projectAlt": "{project}, proyecto de {name}"
+  },
+  "eggs": {
+    "hello": "Hola, dev.",
+    "curious": "Si abriste la consola, tenemos algo en común: la curiosidad.",
+    "hint": "PD: hay un secreto más por aquí. Piensa en recreativas.",
+    "talk": "Hablemos: {email}",
+    "konamiOn": "Modo plano activado.",
+    "konamiOnText": "Todo producto empieza como un boceto. Repite el código para salir.",
+    "konamiOff": "Modo plano desactivado.",
+    "konamiOffText": "De vuelta al producto final.",
+    "on": "ON",
+    "off": "OFF",
+    "word": "con curiosidad",
+    "away": "Hasta pronto · {name}"
   }
 }

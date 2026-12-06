@@ -1,6 +1,7 @@
 import { useLocale } from "next-intl";
 import { Suspense } from "react";
 
+import { EasterEggs } from "@/components/easter-eggs";
 import { Intro } from "@/components/intro";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -43,6 +44,7 @@ export function Home({
   return (
     <LiveDataProvider value={live}>
       <Intro name={profile.name} role={profile.role} />
+      <EasterEggs />
       <Header />
       <main id="content" tabIndex={-1} className="outline-none">
         <Hero />

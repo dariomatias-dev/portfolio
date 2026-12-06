@@ -339,5 +339,19 @@
     "place": "Areial, PB, Brasil",
     "alt": "{name}, {role}",
     "projectAlt": "{project}, projeto de {name}"
+  },
+  "eggs": {
+    "hello": "Olá, dev.",
+    "curious": "Se você abriu o console, temos algo em comum: curiosidade.",
+    "hint": "PS: existe mais um segredo por aqui. Pense em fliperama.",
+    "talk": "Vamos conversar: {email}",
+    "konamiOn": "Modo planta baixa ativado.",
+    "konamiOnText": "Todo produto começa num rascunho. Repita o código para sair.",
+    "konamiOff": "Modo planta baixa desativado.",
+    "konamiOffText": "De volta ao produto final.",
+    "on": "ON",
+    "off": "OFF",
+    "word": "com curiosidade",
+    "away": "Até logo · {name}"
   }
 }

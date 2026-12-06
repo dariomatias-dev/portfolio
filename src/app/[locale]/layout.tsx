@@ -5,7 +5,9 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Backdrop } from "@/components/backdrop";
+import { Cursor } from "@/components/cursor";
 import { Providers } from "@/components/providers";
+import { TabTitle } from "@/components/tab-title";
 import { getContent } from "@/content";
 import { profile } from "@/content/profile";
 import { alternates, languageTags, openGraphLocales } from "@/i18n/metadata";
@@ -87,7 +89,9 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <Backdrop />
           <Providers>{children}</Providers>
+          <TabTitle />
         </NextIntlClientProvider>
+        <Cursor />
         <div className="grain" aria-hidden />
       </body>
     </html>

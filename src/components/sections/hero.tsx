@@ -14,6 +14,7 @@ import { FieldCanvas } from "@/components/field-canvas";
 import { getContent } from "@/content";
 import { TOP_ID, type SectionId } from "@/content/navigation";
 import { useIntroDone } from "@/lib/intro";
+import { useEggs } from "@/lib/eggs";
 import { EASE_OUT } from "@/lib/motion";
 import { detachSpaces } from "@/lib/rich-text";
 
@@ -89,6 +90,8 @@ function NameBlock({
 }
 
 function RotatingWord({ words }: { words: readonly string[] }) {
+  const t = useTranslations("eggs");
+  const { konami } = useEggs();
   const [i, setI] = useState(0);
   const reduce = useReducedMotion();
   useEffect(() => {
@@ -96,7 +99,7 @@ function RotatingWord({ words }: { words: readonly string[] }) {
     const id = setInterval(() => setI((v) => (v + 1) % words.length), WORD_MS);
     return () => clearInterval(id);
   }, [reduce, words.length]);
-  const word = words[i];
+  const word = konami ? t("word") : words[i];
   return (
     <span className="relative inline-block h-[1.3em] overflow-hidden align-top">
       <AnimatePresence mode="popLayout" initial={false}>

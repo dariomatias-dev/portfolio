@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getContent } from "@/content";
 import { TOP_ID } from "@/content/navigation";
 import { locales } from "@/i18n/locales";
+import { resetEggs, toggleKonami } from "@/lib/eggs";
 import { introStore } from "@/lib/intro";
 import { messages, renderWithIntl } from "@/test/render";
 
@@ -78,6 +79,15 @@ describe("Hero", () => {
     act(() => vi.advanceTimersByTime(WORD_MS));
 
     expect(screen.getByText(words[1]!)).toBeInTheDocument();
+  });
+
+  it("says it with curiosity in blueprint mode", () => {
+    renderWithIntl(<Hero />, { locale: "pt" });
+
+    act(() => toggleKonami());
+
+    expect(screen.getByText("com curiosidade")).toBeInTheDocument();
+    resetEggs();
   });
 
   it("keeps one still name and word when motion is reduced", () => {
