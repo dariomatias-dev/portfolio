@@ -30,8 +30,12 @@ export function Counter({
 
   return (
     <span ref={ref} className="tabular-nums">
-      <span className="sr-only">{to}</span>
-      <span aria-hidden>{String(value).padStart(2, "0")}</span>
+      <span className="sr-only" data-nojs="show">
+        {to}
+      </span>
+      <span aria-hidden data-nojs="hide">
+        {String(value).padStart(2, "0")}
+      </span>
     </span>
   );
 }

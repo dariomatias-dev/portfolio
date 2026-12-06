@@ -64,7 +64,12 @@ function HeaderMark({ className }: { className: string }) {
   }, [introDone, reduce]);
 
   if (built || reduce) return <Logo id="logo-header" className={className} />;
-  if (!introDone) return <span className={cn("block", className)} />;
+  if (!introDone)
+    return (
+      <span className={cn("invisible block", className)} data-nojs="reveal">
+        <Logo id="logo-header" className="h-full w-full" />
+      </span>
+    );
   return (
     <AnimatedLogo id="logo-header-anim" className={className} delay={0.1} />
   );

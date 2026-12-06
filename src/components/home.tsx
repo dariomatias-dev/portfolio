@@ -1,5 +1,4 @@
 import { useLocale } from "next-intl";
-import { Suspense } from "react";
 
 import { EasterEggs } from "@/components/easter-eggs";
 import { Intro } from "@/components/intro";
@@ -48,18 +47,16 @@ export function Home({
       <Header />
       <main id="content" tabIndex={-1} className="outline-none">
         <Hero />
-        <Suspense fallback={null}>
-          <Tape words={cycle.map((p) => p.verb)} />
-          <About />
-          <Cycle />
-          <Quotes />
-          <Projects initialProject={initialProject} />
-          <Stack />
-          <OpenSource />
-          <Timeline />
-          <Tape words={tapeTechnologies} />
-          <Contact />
-        </Suspense>
+        <Tape words={cycle.map((p) => p.verb)} />
+        <About />
+        <Cycle />
+        <Quotes />
+        <Projects initialProject={initialProject} />
+        <Stack />
+        <OpenSource />
+        <Timeline />
+        <Tape words={tapeTechnologies} />
+        <Contact />
       </main>
       <Footer />
     </LiveDataProvider>

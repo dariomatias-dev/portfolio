@@ -74,6 +74,7 @@ export function SplitHeading({
           className="-mx-[0.1em] -mb-[0.16em] inline-block overflow-hidden px-[0.1em] pb-[0.16em] align-bottom"
         >
           <motion.span
+            data-nojs="settle"
             className="inline-block will-change-transform"
             initial={reduce ? false : { y: "110%", rotate: 4 }}
             animate={show ? { y: "0%", rotate: 0 } : undefined}

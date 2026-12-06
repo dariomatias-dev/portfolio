@@ -247,14 +247,16 @@ describe("Header", () => {
     expect(container.querySelector("#logo-header-g")).not.toBeNull();
   });
 
-  it("keeps the mark's room empty while the intro covers the page", () => {
+  it("keeps the mark hidden while the intro covers the page", () => {
     vi.useFakeTimers();
     const { container } = renderWithIntl(<Header />);
 
     act(() => vi.advanceTimersByTime(5000));
 
     expect(container.querySelector("#logo-header-anim-g")).toBeNull();
-    expect(container.querySelector("#logo-header-g")).toBeNull();
+    const mark = container.querySelector("#logo-header-g")!.closest("span")!;
+    expect(mark).toHaveClass("invisible");
+    expect(mark).toHaveAttribute("data-nojs", "reveal");
     vi.useRealTimers();
   });
 

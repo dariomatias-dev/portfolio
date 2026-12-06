@@ -25,6 +25,7 @@ describe("Counter", () => {
     const { container } = render(<Counter to={59} />);
 
     expect(screen.getByText("59")).toHaveClass("sr-only");
+    expect(screen.getByText("59")).toHaveAttribute("data-nojs", "show");
     expect(shown(container)).toBe("00");
   });
 

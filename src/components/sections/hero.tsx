@@ -194,6 +194,7 @@ export function Hero() {
               {!reduce && (
                 <svg
                   aria-hidden
+                  data-nojs="hide"
                   className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
                   viewBox="0 0 100 100"
                   preserveAspectRatio="none"

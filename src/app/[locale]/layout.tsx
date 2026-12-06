@@ -15,6 +15,22 @@ import { routing } from "@/i18n/routing";
 
 import "./globals.css";
 
+/**
+ * Without JavaScript nothing animates in: the intro would cover the page and
+ * every entrance would stay at its first frame. This shows the final state.
+ */
+const NO_SCRIPT_CSS = `
+[data-intro]{display:none!important}
+html{overflow:auto!important}
+[style*="opacity:0"]{opacity:1!important;transform:none!important}
+[style*="clip-path:inset"]{clip-path:none!important}
+[data-cursor-ring],[data-nojs=hide]{display:none!important}
+[data-nojs=settle]{transform:none!important}
+[data-nojs=reveal]{visibility:visible!important}
+[data-nojs=show]{position:static!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important}
+img[data-loaded=false]{opacity:1!important;filter:none!important;transform:none!important}
+`;
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -93,6 +109,9 @@ export default async function LocaleLayout({
         </NextIntlClientProvider>
         <Cursor />
         <div className="grain" aria-hidden />
+        <noscript>
+          <style>{NO_SCRIPT_CSS}</style>
+        </noscript>
       </body>
     </html>
   );
