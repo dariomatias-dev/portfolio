@@ -7,10 +7,11 @@ import {
   useReducedMotion,
   useScroll,
 } from "motion/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { AnimatedLogo } from "@/components/animated-logo";
+import { useContent } from "@/components/content-provider";
 import { CopyEmail } from "@/components/copy-email";
 import {
   IconArrowRight,
@@ -21,14 +22,13 @@ import { LanguageSwitch } from "@/components/language-switch";
 import { LocalTime } from "@/components/local-time";
 import { ResumeLink } from "@/components/resume-link";
 import { Logo } from "@/components/logo";
-import { getContent, mailto } from "@/content";
 import {
   sectionIds,
   socials,
   TOP_ID,
   type SectionId,
 } from "@/content/navigation";
-import { profile } from "@/content/profile";
+import { mailto, profile } from "@/content/profile";
 import { useIntroDone } from "@/lib/intro";
 import { lenisRef } from "@/lib/lenis";
 import { EASE_OUT } from "@/lib/motion";
@@ -116,8 +116,7 @@ export function Header() {
   const t = useTranslations("header");
   const tSections = useTranslations("sections");
   const tCommon = useTranslations("common");
-  const locale = useLocale();
-  const { profile: localized } = getContent(locale);
+  const { profile: localized } = useContent();
   const sections = sectionIds.map((id) => ({
     id,
     label: tSections(`${id}.label`),

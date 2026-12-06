@@ -4,15 +4,11 @@ import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { useContent } from "@/components/content-provider";
 import { IconArrowUpRight, IconClose, IconSearch } from "@/components/icons";
 import { Eyebrow, SplitHeading } from "@/components/motion-primitives";
 import { ShowMore } from "@/components/show-more";
-import {
-  getContent,
-  type Project,
-  type TechLayer,
-  type Technology,
-} from "@/content";
+import type { Project, TechLayer, Technology } from "@/content";
 import type { Locale } from "@/i18n/locales";
 import { EASE_OUT } from "@/lib/motion";
 import { openProject } from "@/lib/project-url";
@@ -281,7 +277,7 @@ export function Stack() {
   const t = useTranslations("stack");
   const tLayers = useTranslations("content.techLayers");
   const locale = useLocale();
-  const { technologies, projects } = getContent(locale);
+  const { technologies, projects } = useContent();
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(technologies[0]!.id);

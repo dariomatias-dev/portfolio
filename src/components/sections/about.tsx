@@ -9,11 +9,12 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useRef } from "react";
 
+import { useContent } from "@/components/content-provider";
 import { Counter } from "@/components/counter";
 import { useLiveData } from "@/components/live-data";
 import { Eyebrow, Reveal } from "@/components/motion-primitives";
 import { Sparkle } from "@/components/shapes";
-import { getContent, type AreaId } from "@/content";
+import type { AreaId } from "@/content";
 import { packages } from "@/content/open-source";
 import { detachSpaces } from "@/lib/rich-text";
 import { cn } from "@/lib/utils";
@@ -83,7 +84,7 @@ function FillLine({
 export function About() {
   const t = useTranslations("about");
   const locale = useLocale();
-  const { areas, experience, profile, stats } = getContent(locale);
+  const { areas, experience, profile, stats } = useContent();
   const live = useLiveData();
   const textRef = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({

@@ -10,9 +10,10 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
+import { useContent } from "@/components/content-provider";
 import {
   IconArrowUpRight,
   IconClock,
@@ -25,9 +26,8 @@ import { LocalTime } from "@/components/local-time";
 import { ResumeLink } from "@/components/resume-link";
 import { Eyebrow } from "@/components/motion-primitives";
 import { Sparkle } from "@/components/shapes";
-import { getContent, mailto } from "@/content";
 import { socials } from "@/content/navigation";
-import { profile } from "@/content/profile";
+import { mailto, profile } from "@/content/profile";
 import { EASE_OUT } from "@/lib/motion";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
@@ -136,7 +136,7 @@ function OrbitButton({ href }: { href: string }) {
 export function Contact() {
   const t = useTranslations("contact");
   const tAll = useTranslations();
-  const { profile: localized } = getContent(useLocale());
+  const { profile: localized } = useContent();
   const href = mailto(localized.mailSubject);
   const ref = useRef<HTMLElement>(null);
   const { copied, copy } = useCopy(2200);

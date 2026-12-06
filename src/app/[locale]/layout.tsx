@@ -5,10 +5,11 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Backdrop } from "@/components/backdrop";
+import { ContentProvider } from "@/components/content-provider";
 import { Cursor } from "@/components/cursor";
 import { Providers } from "@/components/providers";
 import { TabTitle } from "@/components/tab-title";
-import { getContent } from "@/content";
+import { getContent, serializeContent } from "@/content";
 import { profile } from "@/content/profile";
 import { alternates, languageTags, openGraphLocales } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
@@ -104,9 +105,11 @@ export default async function LocaleLayout({
           {t("skipToContent")}
         </a>
         <NextIntlClientProvider>
-          <Backdrop />
-          <Providers>{children}</Providers>
-          <TabTitle />
+          <ContentProvider content={serializeContent(getContent(locale))}>
+            <Backdrop />
+            <Providers>{children}</Providers>
+            <TabTitle />
+          </ContentProvider>
         </NextIntlClientProvider>
         <Cursor />
         <div className="grain" aria-hidden />

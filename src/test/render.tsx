@@ -2,6 +2,8 @@ import { render, type RenderOptions } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactElement } from "react";
 
+import { ContentProvider } from "@/components/content-provider";
+import { getContent, serializeContent } from "@/content";
 import type { Locale } from "@/i18n/locales";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
@@ -20,7 +22,9 @@ export function renderWithIntl(
       messages={messages[locale]}
       timeZone="UTC"
     >
-      {ui}
+      <ContentProvider content={serializeContent(getContent(locale))}>
+        {ui}
+      </ContentProvider>
     </NextIntlClientProvider>,
     options,
   );

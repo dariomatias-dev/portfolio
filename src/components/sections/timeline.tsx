@@ -6,13 +6,14 @@ import {
   useInView,
   useMotionValue,
 } from "motion/react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { useContent } from "@/components/content-provider";
 import { IconPin } from "@/components/icons";
 import { Eyebrow, SplitHeading } from "@/components/motion-primitives";
 import { Sparkle, Ticket } from "@/components/shapes";
-import { getContent } from "@/content";
+
 import { emphasis } from "@/lib/emphasis";
 import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -155,7 +156,7 @@ function RollingYear({ year }: { year: string }) {
 function Experience() {
   const t = useTranslations("journey");
   const tContent = useTranslations("content");
-  const { experience } = getContent(useLocale());
+  const { experience } = useContent();
   const formatMonth = useFormatMonth();
   const period = (start: string, end: string | null) =>
     t("period", {
@@ -226,7 +227,7 @@ function Experience() {
 /** Current work and education, then the milestones read year by year. */
 export function Timeline() {
   const t = useTranslations("journey");
-  const { timeline } = getContent(useLocale());
+  const { timeline } = useContent();
   const listRef = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);
   const line = useMotionValue(0);

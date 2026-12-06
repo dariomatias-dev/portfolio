@@ -10,6 +10,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
 
+import { useContent } from "@/components/content-provider";
 import {
   IconArrowRight,
   IconArrowUpRight,
@@ -20,13 +21,8 @@ import { ProjectMedia } from "@/components/project-media";
 import { ProjectSheet } from "@/components/project-sheet";
 import { RepoMeta } from "@/components/repo-meta";
 import { ShowMore } from "@/components/show-more";
-import {
-  getContent,
-  stackIcon,
-  type Project,
-  type ProjectCategory,
-  type ProjectSlug,
-} from "@/content";
+import type { Project, ProjectCategory, ProjectSlug } from "@/content";
+import { stackIcon } from "@/content/technologies";
 import { languageTags } from "@/i18n/metadata";
 import { EASE_OUT } from "@/lib/motion";
 import { closeProject, openProject, useOpenProject } from "@/lib/project-url";
@@ -481,7 +477,7 @@ function Archive({
 export function Projects({ initialProject }: { initialProject?: ProjectSlug }) {
   const t = useTranslations("projects");
   const locale = useLocale();
-  const { projects } = getContent(locale);
+  const { projects } = useContent();
   const featured = projects.filter((p) => p.featured);
   const openSlug = useOpenProject(initialProject);
   const found = openSlug ? projects.findIndex((p) => p.slug === openSlug) : -1;

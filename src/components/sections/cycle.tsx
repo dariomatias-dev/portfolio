@@ -8,16 +8,18 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
+import { useContent } from "@/components/content-provider";
 import { Eyebrow, Reveal, SplitHeading } from "@/components/motion-primitives";
-import { getContent } from "@/content";
+
+import type { Content } from "@/content";
 import { cyclePhases } from "@/content/about";
 import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-type Phase = ReturnType<typeof getContent>["cycle"][number];
+type Phase = Content["cycle"][number];
 type StepState = "done" | "current" | "next";
 
 const N = cyclePhases.length;
@@ -149,7 +151,7 @@ function Panel({
 
 export function Cycle() {
   const t = useTranslations("cycle");
-  const { cycle } = getContent(useLocale());
+  const { cycle } = useContent();
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({

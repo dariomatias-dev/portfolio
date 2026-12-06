@@ -10,6 +10,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useRef } from "react";
 
+import { useContent } from "@/components/content-provider";
 import { CopyEmail } from "@/components/copy-email";
 import {
   IconArrowUp,
@@ -20,9 +21,8 @@ import {
 import { useFormatDate, useLiveData } from "@/components/live-data";
 import { LocalTime } from "@/components/local-time";
 import { Logo } from "@/components/logo";
-import { getContent, mailto } from "@/content";
 import { sectionIds, socials, TOP_ID } from "@/content/navigation";
-import { profile } from "@/content/profile";
+import { mailto, profile } from "@/content/profile";
 import { EASE_OUT } from "@/lib/motion";
 import { ProjectLink } from "@/lib/project-url";
 import { resumePath } from "@/lib/resume/path";
@@ -223,7 +223,7 @@ export function Footer() {
   const tSections = useTranslations("sections");
   const tAll = useTranslations();
   const locale = useLocale();
-  const { profile: localized, projects } = getContent(locale);
+  const { profile: localized, projects } = useContent();
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-sunken">

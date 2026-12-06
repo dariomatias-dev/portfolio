@@ -1,15 +1,17 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useRef } from "react";
 import type { IconType } from "react-icons";
 
+import { useContent } from "@/components/content-provider";
 import { IconArrowUpRight } from "@/components/icons";
 import { useLiveData, useRepoStat } from "@/components/live-data";
 import { Star } from "@/components/repo-meta";
 import { Sparkle } from "@/components/shapes";
-import { getContent, stackIcon, type Package } from "@/content";
+import type { Package } from "@/content";
+import { stackIcon } from "@/content/technologies";
 import { profile } from "@/content/profile";
 import { EASE_OUT } from "@/lib/motion";
 
@@ -21,7 +23,7 @@ import { EASE_OUT } from "@/lib/motion";
 export function OssSummary() {
   const t = useTranslations("openSource");
   const format = useFormatter();
-  const { packages, references } = getContent(useLocale());
+  const { packages, references } = useContent();
   const { packages: stats, repos } = useLiveData();
   const pub = packages.flatMap((p) => stats[p.name] ?? []);
   const stars = [
@@ -159,7 +161,7 @@ function PackageCard({
 export function OpenSource() {
   const t = useTranslations("openSource");
   const tAll = useTranslations();
-  const { packages, references } = getContent(useLocale());
+  const { packages, references } = useContent();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,

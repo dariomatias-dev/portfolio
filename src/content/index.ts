@@ -59,6 +59,19 @@ export type Project = Content["projects"][number];
 export type Technology = Content["technologies"][number];
 export type Package = Content["packages"][number];
 
+/** Content without component references, so it can travel from server to client. */
+export type SerializedContent = Omit<Content, "technologies"> & {
+  technologies: Omit<Technology, "icon">[];
+};
+
+/** Drops the technology icons, which are components and cannot be serialized. */
+export function serializeContent(content: Content): SerializedContent {
+  return {
+    ...content,
+    technologies: content.technologies.map(({ icon: _icon, ...t }) => t),
+  };
+}
+
 export { mailto } from "./profile";
 export { stackIcon } from "./technologies";
 export type * from "./types";

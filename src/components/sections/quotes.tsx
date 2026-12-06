@@ -8,12 +8,13 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "motion/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Fragment, useRef, useState } from "react";
 
+import { useContent } from "@/components/content-provider";
 import { IconArrowLeft, IconArrowRight } from "@/components/icons";
 import { Sparkle } from "@/components/shapes";
-import { getContent } from "@/content";
+
 import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +30,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 export function Quotes() {
   const t = useTranslations("quotes");
-  const { quotes } = getContent(useLocale());
+  const { quotes } = useContent();
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { margin: "-25% 0px -25% 0px" });
   const reduce = useReducedMotion();

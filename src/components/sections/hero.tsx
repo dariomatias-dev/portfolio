@@ -7,11 +7,12 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
+import { useContent } from "@/components/content-provider";
 import { FieldCanvas } from "@/components/field-canvas";
-import { getContent } from "@/content";
+
 import { TOP_ID, type SectionId } from "@/content/navigation";
 import { useIntroDone } from "@/lib/intro";
 import { useEggs } from "@/lib/eggs";
@@ -121,7 +122,7 @@ function RotatingWord({ words }: { words: readonly string[] }) {
 export function Hero() {
   const t = useTranslations("hero");
   const tSections = useTranslations("sections");
-  const { profile } = getContent(useLocale());
+  const { profile } = useContent();
   const [first = "", last = ""] = profile.name.split(" ");
   const words = t.raw("words") as string[];
   const ref = useRef<HTMLElement>(null);

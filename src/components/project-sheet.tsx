@@ -20,7 +20,8 @@ import {
 } from "@/components/icons";
 import { useFormatDate, useRepoStat } from "@/components/live-data";
 import { ProjectGallery } from "@/components/project-gallery";
-import { stackIcon, type CaseStudy, type Project } from "@/content";
+import type { CaseStudy, Project } from "@/content";
+import { stackIcon } from "@/content/technologies";
 import { lenisRef } from "@/lib/lenis";
 import { EASE_OUT } from "@/lib/motion";
 import { projectPath } from "@/lib/project-url";
