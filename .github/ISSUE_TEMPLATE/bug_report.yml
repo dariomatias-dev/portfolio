@@ -1,0 +1,64 @@
+name: Bug report
+description: Something on the site is broken, looks wrong, is hard to use or has a wrong translation.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What is wrong?
+      description: A clear description of the problem.
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      description: The exact page, including the language (/en, /pt or /es).
+      placeholder: https://dariomatias-dev.com/en
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device and OS
+      placeholder: Chrome 140 on Windows 11 / Safari on iOS 19
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: context
+    attributes:
+      label: Context
+      options:
+        - label: It happens with reduced motion turned on.
+        - label: It happens with JavaScript turned off.
+        - label: It happens when printing the page.
+        - label: It involves a screen reader or keyboard navigation.
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag and drop images here if they help.
+    validations:
+      required: false
