@@ -9,6 +9,7 @@ import { Providers } from "./providers";
 const lenis = vi.hoisted(() => ({
   instances: [] as {
     scrollTo: ReturnType<typeof vi.fn>;
+    stop: ReturnType<typeof vi.fn>;
     destroy: ReturnType<typeof vi.fn>;
   }[],
 }));
@@ -110,5 +111,15 @@ describe("Providers", () => {
     renderPage();
 
     expect(lenis.instances).toHaveLength(0);
+  });
+
+  it("holds smooth scrolling while the intro covers the page", () => {
+    render(
+      <Providers>
+        <div data-intro />
+      </Providers>,
+    );
+
+    expect(lenis.instances[0]!.stop).toHaveBeenCalled();
   });
 });

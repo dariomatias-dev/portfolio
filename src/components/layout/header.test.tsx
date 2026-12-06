@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { sectionIds } from "@/content/navigation";
 import { profile } from "@/content/profile";
+import { introStore } from "@/lib/intro";
 import { lenisRef } from "@/lib/lenis";
 import { renderWithIntl } from "@/test/render";
 
@@ -35,6 +36,7 @@ afterEach(() => {
   restore = () => {};
   motionPrefs.reduce = false;
   motionPrefs.scrollY = null;
+  introStore.reset();
   document.body.innerHTML = "";
   Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
 });
@@ -245,9 +247,21 @@ describe("Header", () => {
     expect(container.querySelector("#logo-header-g")).not.toBeNull();
   });
 
-  it("swaps the animated logo for the static one after the entrance", () => {
+  it("keeps the mark's room empty while the intro covers the page", () => {
     vi.useFakeTimers();
     const { container } = renderWithIntl(<Header />);
+
+    act(() => vi.advanceTimersByTime(5000));
+
+    expect(container.querySelector("#logo-header-anim-g")).toBeNull();
+    expect(container.querySelector("#logo-header-g")).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it("builds the mark once the intro lifts, then swaps in the static logo", () => {
+    vi.useFakeTimers();
+    const { container } = renderWithIntl(<Header />);
+    act(() => introStore.finish());
     expect(container.querySelector("#logo-header-anim-g")).not.toBeNull();
 
     act(() => vi.advanceTimersByTime(2100));

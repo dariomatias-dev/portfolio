@@ -14,6 +14,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     lenisRef.set(lenis);
+    if (document.querySelector("[data-intro]")) lenis.stop();
     let frame = requestAnimationFrame(function raf(time) {
       lenis.raf(time);
       frame = requestAnimationFrame(raf);

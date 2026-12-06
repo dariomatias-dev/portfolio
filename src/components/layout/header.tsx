@@ -28,6 +28,7 @@ import {
   type SectionId,
 } from "@/content/navigation";
 import { profile } from "@/content/profile";
+import { useIntroDone } from "@/lib/intro";
 import { lenisRef } from "@/lib/lenis";
 import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -47,19 +48,22 @@ export function headerScrollState(y: number, prev: number, hidden: boolean) {
 }
 
 /**
- * Header mark: builds itself on first load, then hands over to the static
- * logo (same final frame) so the hover details keep working.
+ * Header mark: waits for the intro to lift, builds itself, then hands over
+ * to the static logo (same final frame) so the hover details keep working.
  */
 function HeaderMark({ className }: { className: string }) {
   const reduce = useReducedMotion();
+  const introDone = useIntroDone();
   const [built, setBuilt] = useState(false);
 
   useEffect(() => {
+    if (!introDone) return;
     const t = window.setTimeout(() => setBuilt(true), reduce ? 0 : 2100);
     return () => clearTimeout(t);
-  }, [reduce]);
+  }, [introDone, reduce]);
 
   if (built || reduce) return <Logo id="logo-header" className={className} />;
+  if (!introDone) return <span className={cn("block", className)} />;
   return (
     <AnimatedLogo id="logo-header-anim" className={className} delay={0.1} />
   );
