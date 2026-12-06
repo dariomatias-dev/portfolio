@@ -1,7 +1,8 @@
 import { renderHook } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
 
-import { LiveDataProvider, useLiveData } from "./live-data";
+import { LiveDataProvider, useFormatDate, useLiveData } from "./live-data";
 
 describe("useLiveData", () => {
   it("falls back to empty data without a provider", () => {
@@ -20,5 +21,17 @@ describe("useLiveData", () => {
     });
 
     expect(result.current.publicRepos).toBe(61);
+  });
+});
+
+describe("useFormatDate", () => {
+  it("drops the dot from abbreviated months", () => {
+    const { result } = renderHook(() => useFormatDate(), {
+      wrapper: ({ children }) => (
+        <NextIntlClientProvider locale="pt">{children}</NextIntlClientProvider>
+      ),
+    });
+
+    expect(result.current("2026-09-27T15:00:00Z")).toBe("27 de set de 2026");
   });
 });

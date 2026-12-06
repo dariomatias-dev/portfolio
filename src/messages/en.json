@@ -81,6 +81,85 @@
     "step": "Step {n}: {verb}",
     "steps": "The six steps of the cycle"
   },
+  "projects": {
+    "title": "Products taken from draft to production.",
+    "intro": "{count, plural, one {One highlight} =2 {Two highlights} =3 {Three highlights} other {# highlights}} and the full archive, filterable by area. Click any project to see the details.",
+    "openDetails": "Open details",
+    "viewDetails": "View details",
+    "viewDetailsOf": "View details of {name}",
+    "cursor": "Details",
+    "repoOf": "{name} repository on GitHub",
+    "technologies": "Technologies",
+    "archive": "Archive",
+    "allProjects": "All projects",
+    "filter": "Filter projects",
+    "columns": {
+      "year": "Year",
+      "project": "Project",
+      "type": "Type",
+      "stack": "Technologies",
+      "status": "Status"
+    },
+    "archiveRow": "{name}, {kind}, {year}. View details",
+    "live": "Live",
+    "code": "Code",
+    "showAll": "View all projects",
+    "showLess": "Show less",
+    "stars": "stars on GitHub",
+    "updated": "updated on {date}"
+  },
+  "projectSheet": {
+    "closeDetails": "Close details",
+    "close": "Close",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "previous": "Previous project: {name}",
+    "next": "Next project: {name}",
+    "nextLabel": "Next project",
+    "facts": {
+      "year": "Year",
+      "status": "Status",
+      "stars": "Stars",
+      "lastCommit": "Last commit",
+      "area": "Area",
+      "technology": "Technology"
+    },
+    "openSource": "Open source",
+    "overview": "Overview",
+    "features": "Features",
+    "technologies": "Technologies",
+    "caseStudy": {
+      "label": "Case study",
+      "intro": "How I approached the project: the problem, the decisions I made, the architecture, the challenges and the result.",
+      "problem": "The problem",
+      "decisions": "Decisions",
+      "architecture": "Architecture",
+      "challenges": "Challenges",
+      "result": "Result"
+    },
+    "repository": "Repository",
+    "keys": "Esc closes · ← → navigates"
+  },
+  "gallery": {
+    "previous": "Previous capture",
+    "next": "Next capture",
+    "carousel": "carousel",
+    "label": "Captures of {name}. Use the arrows to navigate and Enter to enlarge.",
+    "zoom": "Enlarge",
+    "thumbnails": "Thumbnails",
+    "show": "Show capture {n}",
+    "phoneScreen": "Screen {n} of the {name} app",
+    "page": "{name} page, capture {n} of {total}",
+    "phones": "Screens of the {name} app",
+    "site": "{name} page",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fullscreen": "Full screen capture",
+    "photos": "Project captures",
+    "slides": "Captures",
+    "slide": "Capture",
+    "position": "{index} of {total}"
+  },
   "header": {
     "available": "Open to conversations and opportunities",
     "mainNav": "Main",
@@ -126,7 +205,8 @@
     "country": "Brazil",
     "remote": "Remote",
     "madeIn": "Made in Paraíba, Brazil",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "projects": "Projects"
   },
   "notFound": {
     "metaTitle": "Page not found",
@@ -177,5 +257,11 @@
       "contractor": "Contractor",
       "internship": "Internship"
     }
+  },
+  "og": {
+    "portfolio": "Portfolio {year}",
+    "place": "Areial, PB, Brazil",
+    "alt": "{name}, {role}",
+    "projectAlt": "{project}, a project by {name}"
   }
 }

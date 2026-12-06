@@ -8,12 +8,20 @@ import { LiveDataProvider } from "@/components/live-data";
 import { About } from "@/components/sections/about";
 import { Cycle } from "@/components/sections/cycle";
 import { Hero } from "@/components/sections/hero";
+import { Projects } from "@/components/sections/projects";
 import { Tape } from "@/components/tape";
-import { getContent } from "@/content";
+import { getContent, type ProjectSlug } from "@/content";
 import type { LiveData } from "@/lib/live-data";
 
 /** The one-page site. Sections are added as they are ported. */
-export function Home({ live }: { live: LiveData }) {
+export function Home({
+  live,
+  initialProject,
+}: {
+  live: LiveData;
+  /** Opens this project's details sheet (the project routes). */
+  initialProject?: ProjectSlug;
+}) {
   const { profile, cycle } = getContent(useLocale());
 
   return (
@@ -26,6 +34,7 @@ export function Home({ live }: { live: LiveData }) {
           <Tape words={cycle.map((p) => p.verb)} />
           <About />
           <Cycle />
+          <Projects initialProject={initialProject} />
         </Suspense>
       </main>
       <Footer />

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { sectionIds, socials } from "@/content/navigation";
 import { profile } from "@/content/profile";
+import { getContent } from "@/content";
 import { renderWithIntl } from "@/test/render";
 
 import { Footer } from "./footer";
@@ -34,6 +35,23 @@ describe("Footer", () => {
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
       expect(link).toHaveTextContent("(opens in a new tab)");
     }
+  });
+
+  it("lists the featured and live projects on their localized routes", () => {
+    renderWithIntl(<Footer />, { locale: "pt" });
+
+    const column = screen
+      .getAllByText("Projetos")
+      .map((el) => el.nextElementSibling)
+      .find((el) => el?.tagName === "UL") as HTMLElement;
+    const expected = getContent("pt")
+      .projects.filter((p) => p.featured || p.live)
+      .slice(0, 6);
+    expect(
+      within(column)
+        .getAllByRole("link")
+        .map((l) => l.getAttribute("href")),
+    ).toEqual(expected.map((p) => `/pt/projetos/${p.slug}`));
   });
 
   it("offers the email with a localized subject", () => {

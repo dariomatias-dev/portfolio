@@ -23,6 +23,7 @@ import { getContent, mailto } from "@/content";
 import { sectionIds, socials, TOP_ID } from "@/content/navigation";
 import { profile } from "@/content/profile";
 import { EASE_OUT } from "@/lib/motion";
+import { ProjectLink } from "@/lib/project-url";
 
 function Column({
   title,
@@ -176,7 +177,7 @@ function Signature() {
 export function Footer() {
   const t = useTranslations("footer");
   const tSections = useTranslations("sections");
-  const { profile: localized } = getContent(useLocale());
+  const { profile: localized, projects } = getContent(useLocale());
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-sunken">
@@ -213,6 +214,26 @@ export function Footer() {
                 {tSections(`${id}.label`)}
               </FooterLink>
             ))}
+          </Column>
+        </div>
+        <div className="hidden sm:block lg:col-span-2">
+          <Column title={t("projects")}>
+            {projects
+              .filter((p) => p.featured || p.live)
+              .slice(0, 6)
+              .map((p) => (
+                <li key={p.slug}>
+                  <ProjectLink
+                    slug={p.slug}
+                    className="group relative inline-flex items-center gap-1.5 text-[0.9375rem] text-soft transition-colors hover:text-fg"
+                  >
+                    <span className="relative">
+                      {p.name}
+                      <span className="absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-accent transition-transform duration-500 ease-out-expo group-hover:origin-left group-hover:scale-x-100" />
+                    </span>
+                  </ProjectLink>
+                </li>
+              ))}
           </Column>
         </div>
         <div className="lg:col-span-2">
