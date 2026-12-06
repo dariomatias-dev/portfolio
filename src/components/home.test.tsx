@@ -16,11 +16,12 @@ describe("Home", () => {
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("main")).toHaveAttribute("id", "content");
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    const { profile } = getContent(locale);
     expect(
-      screen.getByRole("heading", { level: 1, name: "Dário Matias" }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: `${profile.name}, ${profile.role}`,
+      }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("main").querySelector("p")?.textContent).toBe(
-      getContent(locale).profile.role,
-    );
   });
 });

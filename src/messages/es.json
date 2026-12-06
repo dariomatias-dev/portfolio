@@ -48,6 +48,15 @@
       "hint": "Hablemos"
     }
   },
+  "hero": {
+    "roleLabel": "Desarrollador",
+    "roleTitle": "Full Cycle",
+    "tagline": "Del problema al producto,",
+    "words": ["en la web", "en el móvil", "en el servidor", "en producción"],
+    "lead": "Desarrollo aplicaciones, sitios y APIs. <em>Y sigo cuidando de cada uno después de la primera versión.</em>",
+    "scrollCue": "Desliza para<br></br>explorar",
+    "scrollTarget": "(sección {section})"
+  },
   "header": {
     "available": "Abierto a conversaciones y oportunidades",
     "mainNav": "Principal",

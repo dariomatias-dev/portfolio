@@ -48,6 +48,15 @@
       "hint": "Let's talk"
     }
   },
+  "hero": {
+    "roleLabel": "Developer",
+    "roleTitle": "Full Cycle",
+    "tagline": "From problem to product,",
+    "words": ["on the web", "on mobile", "on the server", "in production"],
+    "lead": "I build apps, websites and APIs. <em>And I keep caring for each one after the first release.</em>",
+    "scrollCue": "Scroll to<br></br>explore",
+    "scrollTarget": "(the {section} section)"
+  },
   "header": {
     "available": "Open to conversations and opportunities",
     "mainNav": "Main",
