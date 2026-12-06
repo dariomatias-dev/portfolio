@@ -119,6 +119,21 @@ function RotatingWord({ words }: { words: readonly string[] }) {
   );
 }
 
+/** Live match for the medium breakpoint, where the role moves beside the name. */
+function useWide() {
+  const wide = useRef(true);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 48rem)");
+    const sync = () => {
+      wide.current = query.matches;
+    };
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+  return wide;
+}
+
 export function Hero() {
   const t = useTranslations("hero");
   const tSections = useTranslations("sections");
@@ -133,15 +148,30 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const nameY = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
+  const wide = useWide();
+  /**
+   * On wide screens the role sits beside the name and drifts against the
+   * cut. Stacked on phones, it stays with the name as one block, so neither
+   * moves on its own and both fade out together.
+   */
+  const nameY = useTransform(scrollYProgress, (v) =>
+    wide.current ? `${-30 * v}%` : "0%",
+  );
   const nameOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const fieldScale = useTransform(scrollYProgress, [0, 1], [1, 1.18]);
   const fieldOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0]);
   const metaY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
   const sliceX = useTransform(scrollYProgress, [0, 0.6], [0, 70]);
   const sliceY = useTransform(scrollYProgress, [0, 0.6], [0, -36]);
-  const roleY = useTransform(scrollYProgress, [0, 1], ["0%", "-120%"]);
-  const roleRotate = useTransform(scrollYProgress, [0, 1], [0, -6]);
+  const roleY = useTransform(scrollYProgress, (v) =>
+    wide.current ? `${-120 * v}%` : "0%",
+  );
+  const roleRotate = useTransform(scrollYProgress, (v) =>
+    wide.current ? -6 * v : 0,
+  );
+  const roleOpacity = useTransform(scrollYProgress, (v) =>
+    wide.current ? 1 : Math.max(0, 1 - v / 0.8),
+  );
 
   const fade = (delay: number) => ({
     initial: { opacity: 0, y: 14 },
@@ -155,7 +185,7 @@ export function Hero() {
       id={TOP_ID}
       tabIndex={-1}
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-16 lg:pt-28 print:min-h-0"
+      className="relative isolate flex min-h-[min(100svh,44rem)] flex-col overflow-hidden pt-16 md:min-h-[100svh] lg:pt-28 print:min-h-0"
     >
       <motion.div
         className="absolute inset-0 -z-10"
@@ -166,7 +196,7 @@ export function Hero() {
       </motion.div>
 
       <div className="container-page flex flex-1 flex-col">
-        <div className="relative flex flex-1 flex-col justify-center py-10">
+        <div className="relative flex flex-1 flex-col justify-end pt-10 pb-12 md:justify-center md:py-10">
           <motion.div
             style={{ y: nameY, opacity: nameOpacity }}
             className="relative"
@@ -319,8 +349,8 @@ export function Hero() {
           </motion.div>
 
           <motion.div
-            style={{ y: roleY, rotate: roleRotate }}
-            className="mt-8 md:absolute md:top-[12%] md:right-0 md:mt-0 md:text-right"
+            style={{ y: roleY, rotate: roleRotate, opacity: roleOpacity }}
+            className="mt-14 md:absolute md:top-[12%] md:right-0 md:mt-0 md:text-right"
           >
             <motion.p {...fade(0.9)} className="label-mono">
               {t("roleLabel")}
