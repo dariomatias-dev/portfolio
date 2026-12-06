@@ -169,8 +169,17 @@ export function OpenSource() {
   });
   const titleX = useTransform(scrollYProgress, [0, 1], ["6%", "-14%"]);
   const starRotate = useTransform(scrollYProgress, [0, 1], [-30, 200]);
-  const radius = useTransform(scrollYProgress, [0, 0.18], ["4rem", "1.75rem"]);
-  const inset = useTransform(scrollYProgress, [0, 0.18], ["2.5%", "0%"]);
+  /**
+   * The panel opens to the full width as it scrolls in. A clip-path keeps the
+   * content at a fixed width, so the text does not reflow while it opens.
+   */
+  const shape = useTransform(scrollYProgress, [0, 0.18], [0, 1], {
+    clamp: true,
+  });
+  const clipPath = useTransform(
+    shape,
+    (v) => `inset(0 ${2.5 * (1 - v)}% round ${4 - 2.25 * v}rem)`,
+  );
 
   return (
     <section
@@ -181,7 +190,7 @@ export function OpenSource() {
       className="relative py-6 outline-none"
     >
       <motion.div
-        style={{ borderRadius: radius, marginInline: inset }}
+        style={{ clipPath }}
         className="relative overflow-hidden bg-fg text-bg print:[--bg:#09090c] print:[--fg:#f1eff7]"
       >
         <div className="overflow-hidden pt-20 md:pt-28">
