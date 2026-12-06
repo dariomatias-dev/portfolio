@@ -1,14 +1,16 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { introStore } from "@/lib/intro";
 import { lenisRef } from "@/lib/lenis";
 import { setReducedMotion } from "@/test/render";
 
-import { Providers } from "./providers";
+import { Providers, restoreHashTarget } from "./providers";
 
 const lenis = vi.hoisted(() => ({
   instances: [] as {
     scrollTo: ReturnType<typeof vi.fn>;
+    start: ReturnType<typeof vi.fn>;
     stop: ReturnType<typeof vi.fn>;
     destroy: ReturnType<typeof vi.fn>;
   }[],
@@ -31,11 +33,14 @@ let restore = () => {};
 
 beforeEach(() => {
   lenis.instances.length = 0;
+  introStore.reset();
 });
 
 afterEach(() => {
   restore();
   restore = () => {};
+  history.replaceState(null, "", "/");
+  vi.restoreAllMocks();
 });
 
 function renderPage() {
@@ -121,5 +126,88 @@ describe("Providers", () => {
     );
 
     expect(lenis.instances[0]!.stop).toHaveBeenCalled();
+  });
+
+  it("keeps scrolling when the intro already left before it mounted", () => {
+    introStore.finish();
+    render(
+      <Providers>
+        <div data-intro />
+      </Providers>,
+    );
+
+    expect(lenis.instances[0]!.stop).not.toHaveBeenCalled();
+  });
+
+  it("starts scrolling and returns to the linked section when the intro ends", async () => {
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    renderPage();
+    const target = document.getElementById("target")!;
+    vi.spyOn(target, "getClientRects").mockReturnValue([
+      {},
+    ] as unknown as DOMRectList);
+    vi.spyOn(target, "offsetHeight", "get").mockReturnValue(400);
+    vi.spyOn(target, "getBoundingClientRect").mockReturnValue({
+      top: 2000,
+    } as DOMRect);
+
+    await new Promise((r) => setTimeout(r, 0));
+    history.replaceState(null, "", "/#target");
+    act(() => introStore.finish());
+
+    await waitFor(() =>
+      expect(scroll).toHaveBeenCalledWith({ top: 1976, behavior: "instant" }),
+    );
+    expect(lenis.instances[0]!.start).toHaveBeenCalled();
+  });
+});
+
+describe("restoreHashTarget", () => {
+  function section(top: number, laidOut = true) {
+    const el = document.createElement("section");
+    el.id = "journey";
+    document.body.append(el);
+    vi.spyOn(el, "getClientRects").mockReturnValue(
+      (laidOut ? [{}] : []) as unknown as DOMRectList,
+    );
+    vi.spyOn(el, "offsetHeight", "get").mockReturnValue(laidOut ? 300 : 0);
+    vi.spyOn(el, "getBoundingClientRect").mockReturnValue({ top } as DOMRect);
+    return el;
+  }
+
+  afterEach(() => {
+    document.getElementById("journey")?.remove();
+  });
+
+  it("is done when there is no hash or no such section", () => {
+    expect(restoreHashTarget()).toBe(true);
+    history.replaceState(null, "", "/#nothing");
+    expect(restoreHashTarget()).toBe(true);
+  });
+
+  it("waits while the section has no layout yet", () => {
+    history.replaceState(null, "", "/#journey");
+    section(0, false);
+
+    expect(restoreHashTarget()).toBe(false);
+  });
+
+  it("leaves the page alone once it has scrolled away from the top", () => {
+    history.replaceState(null, "", "/#journey");
+    section(800);
+    vi.spyOn(window, "scrollY", "get").mockReturnValue(1200);
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+    expect(restoreHashTarget()).toBe(true);
+    expect(scroll).not.toHaveBeenCalled();
+  });
+
+  it("leaves the page alone when the section is already in place", () => {
+    history.replaceState(null, "", "/#journey");
+    section(50);
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+    expect(restoreHashTarget()).toBe(true);
+    expect(scroll).not.toHaveBeenCalled();
   });
 });
