@@ -36,7 +36,7 @@ function placeholders(tree: Tree): Record<string, string[]> {
         .split(".")
         .reduce<unknown>((node, k) => (node as Tree)[k], tree);
       const text = Array.isArray(value) ? value.join(" ") : String(value);
-      return [path, (text.match(/\{\w+|<\/?\w+>/g) ?? []).sort()];
+      return [path, (text.match(/\{\w+(?=[,}])|<\/?\w+>/g) ?? []).sort()];
     }),
   );
 }
