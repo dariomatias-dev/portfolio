@@ -36,10 +36,10 @@ for (const { locale, lang, role } of locales) {
 
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(
-        page.getByRole("heading", { level: 1, name: "Dário Matias" }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("main").getByText(role, { exact: true }),
+        page.getByRole("heading", {
+          level: 1,
+          name: `Dário Matias, ${role}`,
+        }),
       ).toBeVisible();
       await expect(page).toHaveTitle(`Dário Matias | ${role}`);
     });

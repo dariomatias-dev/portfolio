@@ -5,7 +5,16 @@ type Fixtures = {
   makeAxeBuilder: () => AxeBuilder;
 };
 
+/** Same key as `INTRO_SEEN_KEY` in the intro component. */
+export const INTRO_SEEN_KEY = "intro-seen";
+
 export const test = base.extend<Fixtures>({
+  page: async ({ page }, use) => {
+    await page.addInitScript((key) => {
+      sessionStorage.setItem(key, "1");
+    }, INTRO_SEEN_KEY);
+    await use(page);
+  },
   makeAxeBuilder: async ({ page }, use) => {
     await use(() =>
       new AxeBuilder({ page }).withTags([
