@@ -36,6 +36,7 @@ export function Tape({ words }: { words: readonly string[] }) {
     <div
       ref={ref}
       aria-hidden
+      data-print-hide
       className="relative h-[9rem] overflow-hidden md:h-[15rem]"
     >
       <motion.div

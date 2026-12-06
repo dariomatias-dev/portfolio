@@ -139,6 +139,7 @@ function Signature() {
     <div
       ref={ref}
       aria-hidden
+      data-print-hide
       onPointerMove={onMove}
       className="relative h-[12vw] overflow-hidden select-none [--mx:-999px] [--my:-999px]"
     >

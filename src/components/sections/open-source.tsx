@@ -180,7 +180,7 @@ export function OpenSource() {
     >
       <motion.div
         style={{ borderRadius: radius, marginInline: inset }}
-        className="relative overflow-hidden bg-fg text-bg"
+        className="relative overflow-hidden bg-fg text-bg print:[--bg:#09090c] print:[--fg:#f1eff7]"
       >
         <div className="overflow-hidden pt-20 md:pt-28">
           <motion.h2

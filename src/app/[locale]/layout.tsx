@@ -16,14 +16,15 @@ import { routing } from "@/i18n/routing";
 import "./globals.css";
 
 /**
- * Without JavaScript nothing animates in: the intro would cover the page and
- * every entrance would stay at its first frame. This shows the final state.
+ * Every entrance at its last frame. Without JavaScript nothing animates in,
+ * and on paper whatever was never scrolled into view would stay hidden; this
+ * applies to both, along with hiding the intro and unlocking the scroll.
  */
-const NO_SCRIPT_CSS = `
+const FINAL_STATE_CSS = `
 [data-intro]{display:none!important}
 html{overflow:auto!important}
-[style*="opacity:0"]{opacity:1!important;transform:none!important}
-[style*="clip-path:inset"]{clip-path:none!important}
+[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}
+[style*="clip-path:inset"],[style*="clip-path: inset"]{clip-path:none!important}
 [data-cursor-ring],[data-nojs=hide]{display:none!important}
 [data-nojs=settle]{transform:none!important}
 [data-nojs=reveal]{visibility:visible!important}
@@ -110,8 +111,9 @@ export default async function LocaleLayout({
         <Cursor />
         <div className="grain" aria-hidden />
         <noscript>
-          <style>{NO_SCRIPT_CSS}</style>
+          <style>{FINAL_STATE_CSS}</style>
         </noscript>
+        <style media="print">{FINAL_STATE_CSS}</style>
       </body>
     </html>
   );

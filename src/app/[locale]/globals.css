@@ -327,10 +327,18 @@ h3 {
     transition: none !important;
     box-shadow: none !important;
   }
-  section {
-    break-inside: avoid-page;
+  li,
+  figure,
+  article,
+  h2,
+  h3 {
+    break-inside: avoid;
   }
-  a[href^="http"]::after {
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  p a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 0.75em;
     color: var(--muted);

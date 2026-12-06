@@ -168,6 +168,7 @@ export function Contact() {
 
       <div
         aria-hidden
+        data-print-hide
         className="relative mt-14 -space-y-4 md:mt-20 md:-space-y-8"
       >
         <Band text={t("bandA")} x={xA} rotate={-3} />

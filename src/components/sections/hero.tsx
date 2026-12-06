@@ -154,7 +154,7 @@ export function Hero() {
       id={TOP_ID}
       tabIndex={-1}
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-16 lg:pt-28"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-16 lg:pt-28 print:min-h-0"
     >
       <motion.div
         className="absolute inset-0 -z-10"
