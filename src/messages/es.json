@@ -15,14 +15,93 @@
       "Portafolio"
     ]
   },
+  "common": {
+    "opensInNewTab": "(se abre en una pestaña nueva)",
+    "home": "Dário Matias, inicio"
+  },
   "layout": {
     "skipToContent": "Saltar al contenido"
   },
+  "sections": {
+    "about": {
+      "label": "Sobre mí",
+      "hint": "Quién soy y qué hago"
+    },
+    "cycle": {
+      "label": "Cómo trabajo",
+      "hint": "El ciclo completo, en seis etapas"
+    },
+    "projects": {
+      "label": "Proyectos",
+      "hint": "Destacados y archivo completo"
+    },
+    "stack": {
+      "label": "Tecnologías",
+      "hint": "Explorador de herramientas"
+    },
+    "journey": {
+      "label": "Trayectoria",
+      "hint": "Experiencia, formación e hitos"
+    },
+    "contact": {
+      "label": "Contacto",
+      "hint": "Hablemos"
+    }
+  },
+  "header": {
+    "available": "Abierto a conversaciones y oportunidades",
+    "mainNav": "Principal",
+    "letsTalk": "Hablemos",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "menuLabel": "Menú del sitio",
+    "youAreHere": "Estás aquí",
+    "goTo": "Ir a",
+    "contact": "Contacto",
+    "profiles": "Perfiles"
+  },
+  "languageSwitch": {
+    "label": "Idioma"
+  },
+  "localTime": {
+    "place": "Areial, Brasil",
+    "title": "Hora de Areial, Paraíba, Brasil (UTC−3)",
+    "sameZone": "misma zona horaria que tú",
+    "ahead": "{hours} h por delante de ti",
+    "behind": "{hours} h por detrás de ti",
+    "offHours": "Probablemente fuera del horario laboral ahora.",
+    "workHours": "Horario laboral allí."
+  },
+  "copyEmail": {
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyTitle": "Copiar correo",
+    "copyLabel": "Copiar {email}",
+    "copiedLabel": "Correo copiado",
+    "announcement": "Correo copiado al portapapeles"
+  },
+  "backdrop": {
+    "caption": "Dário Matias · Portafolio · Edición 2026",
+    "coordinates": "07°03′S · 35°56′O"
+  },
+  "footer": {
+    "tagline": "Desde entender el problema hasta publicarlo, y hacerlo evolucionar después. Web, móvil y backend.",
+    "navigation": "Navegación",
+    "profiles": "Perfiles",
+    "location": "Ubicación",
+    "city": "Areial, Paraíba",
+    "country": "Brasil",
+    "remote": "Remoto",
+    "madeIn": "Hecho en Paraíba, Brasil",
+    "backToTop": "Volver arriba"
+  },
   "notFound": {
     "metaTitle": "Página no encontrada",
-    "title": "Esta etapa quedó fuera del ciclo.",
-    "description": "La dirección que abriste no existe o fue movida.",
-    "backHome": "Volver al inicio"
+    "title": "Esta etapa quedó fuera del <accent>ciclo</accent>.",
+    "description": "La dirección no existe o cambió de lugar. El camino de vuelta es corto.",
+    "backHome": "Volver al inicio",
+    "error": "Error 404",
+    "cycleLabel": "Ciclo"
   },
   "content": {
     "categories": {

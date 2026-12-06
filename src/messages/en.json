@@ -15,14 +15,93 @@
       "Portfolio"
     ]
   },
+  "common": {
+    "opensInNewTab": "(opens in a new tab)",
+    "home": "Dário Matias, home"
+  },
   "layout": {
     "skipToContent": "Skip to content"
   },
+  "sections": {
+    "about": {
+      "label": "About",
+      "hint": "Who I am and what I do"
+    },
+    "cycle": {
+      "label": "How I work",
+      "hint": "The full cycle, in six steps"
+    },
+    "projects": {
+      "label": "Projects",
+      "hint": "Highlights and the full archive"
+    },
+    "stack": {
+      "label": "Technologies",
+      "hint": "Tool explorer"
+    },
+    "journey": {
+      "label": "Journey",
+      "hint": "Experience, education and milestones"
+    },
+    "contact": {
+      "label": "Contact",
+      "hint": "Let's talk"
+    }
+  },
+  "header": {
+    "available": "Open to conversations and opportunities",
+    "mainNav": "Main",
+    "letsTalk": "Let's talk",
+    "menu": "Menu",
+    "close": "Close",
+    "menuLabel": "Site menu",
+    "youAreHere": "You are here",
+    "goTo": "Go to",
+    "contact": "Contact",
+    "profiles": "Profiles"
+  },
+  "languageSwitch": {
+    "label": "Language"
+  },
+  "localTime": {
+    "place": "Areial, Brazil",
+    "title": "Local time in Areial, Paraíba, Brazil (UTC−3)",
+    "sameZone": "same time zone as you",
+    "ahead": "{hours} h ahead of you",
+    "behind": "{hours} h behind you",
+    "offHours": "Probably outside working hours right now.",
+    "workHours": "Working hours there."
+  },
+  "copyEmail": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyTitle": "Copy email",
+    "copyLabel": "Copy {email}",
+    "copiedLabel": "Email copied",
+    "announcement": "Email copied to the clipboard"
+  },
+  "backdrop": {
+    "caption": "Dário Matias · Portfolio · 2026 Edition",
+    "coordinates": "07°03′S · 35°56′W"
+  },
+  "footer": {
+    "tagline": "From understanding the problem to shipping it, and evolving it afterwards. Web, mobile and backend.",
+    "navigation": "Navigation",
+    "profiles": "Profiles",
+    "location": "Location",
+    "city": "Areial, Paraíba",
+    "country": "Brazil",
+    "remote": "Remote",
+    "madeIn": "Made in Paraíba, Brazil",
+    "backToTop": "Back to top"
+  },
   "notFound": {
     "metaTitle": "Page not found",
-    "title": "This step fell outside the cycle.",
-    "description": "The address you opened does not exist or has moved.",
-    "backHome": "Back to home"
+    "title": "This step fell outside the <accent>cycle</accent>.",
+    "description": "The address does not exist or has moved. The way back is short.",
+    "backHome": "Back to home",
+    "error": "Error 404",
+    "cycleLabel": "Cycle"
   },
   "content": {
     "categories": {
