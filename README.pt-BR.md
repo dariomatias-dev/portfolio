@@ -144,7 +144,7 @@ O `GITHUB_TOKEN` no `.env.local` é opcional. Sem ele, a API do GitHub permite 6
 | End-to-end | `pnpm test:e2e`        | Cada seção no desktop e num Pixel 7, com varreduras de acessibilidade do axe     |
 | Lighthouse | `pnpm test:lighthouse` | Pontuações, Core Web Vitals e limites de tamanho definidos em `lighthouserc.cjs` |
 
-Os testes end-to-end e o Lighthouse precisam de `pnpm build` antes e de `pnpm test:e2e:install` uma vez. O CI roda todos eles, além de lint, tipos e formatação, em todo pull request.
+Os testes end-to-end e o Lighthouse precisam de `pnpm build` antes e de `pnpm test:e2e:install` uma vez. O CI roda todos eles, além de lint, tipos, formatação e mensagens de commit, em todo pull request.
 
 ## Deploy
 

@@ -144,7 +144,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | End to end | `pnpm test:e2e`        | Every section on desktop and a Pixel 7, with axe accessibility scans  |
 | Lighthouse | `pnpm test:lighthouse` | Scores, Core Web Vitals and size budget, as set in `lighthouserc.cjs` |
 
-The end-to-end and Lighthouse runs need `pnpm build` first and `pnpm test:e2e:install` once. CI runs all of them, plus lint, types and formatting, on every pull request.
+The end-to-end and Lighthouse runs need `pnpm build` first and `pnpm test:e2e:install` once. CI runs all of them, plus lint, types, formatting and commit messages, on every pull request.
 
 ## Deployment
 
