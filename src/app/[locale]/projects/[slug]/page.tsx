@@ -4,12 +4,19 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
 import { Home } from "@/components/home";
+import { JsonLd } from "@/components/json-ld";
 import { getContent, type ProjectSlug } from "@/content";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { alternates, openGraphLocales } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 import { getLiveData } from "@/lib/live-data";
+import {
+  graph,
+  personNode,
+  projectNodes,
+  websiteNode,
+} from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -64,9 +71,18 @@ export default async function ProjectPage({
   setRequestLocale(locale);
 
   return (
-    <Home
-      live={await getLiveData()}
-      initialProject={project.slug as ProjectSlug}
-    />
+    <>
+      <JsonLd
+        data={graph(
+          websiteNode(locale),
+          personNode(locale),
+          ...projectNodes(project, locale),
+        )}
+      />
+      <Home
+        live={await getLiveData()}
+        initialProject={project.slug as ProjectSlug}
+      />
+    </>
   );
 }
