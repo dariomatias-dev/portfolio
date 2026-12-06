@@ -97,11 +97,14 @@
   },
   "notFound": {
     "metaTitle": "Page not found",
-    "title": "This step fell outside the <accent>cycle</accent>.",
-    "description": "The address does not exist or has moved. The way back is short.",
-    "backHome": "Back to home",
     "error": "Error 404",
-    "cycleLabel": "Cycle"
+    "title": "This page does not exist.",
+    "description": "The address may have changed or been mistyped. From here, the way back is short.",
+    "backHome": "Back to home",
+    "viewProjects": "See projects",
+    "suggestions": "Maybe you were looking for",
+    "contactPrompt": "Were you trying to reach me? I'm right here.",
+    "email": "Email"
   },
   "content": {
     "categories": {

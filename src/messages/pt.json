@@ -97,11 +97,14 @@
   },
   "notFound": {
     "metaTitle": "Página não encontrada",
-    "title": "Esta etapa ficou fora do <accent>ciclo</accent>.",
-    "description": "O endereço não existe ou mudou de lugar. O caminho de volta é curto.",
-    "backHome": "Voltar ao início",
     "error": "Erro 404",
-    "cycleLabel": "Ciclo"
+    "title": "Esta página não existe.",
+    "description": "O endereço pode ter mudado ou sido digitado errado. Daqui, o caminho de volta é curto.",
+    "backHome": "Voltar ao início",
+    "viewProjects": "Ver projetos",
+    "suggestions": "Talvez você procurasse",
+    "contactPrompt": "Procurava falar comigo? Estou por aqui.",
+    "email": "E-mail"
   },
   "content": {
     "categories": {

@@ -9,7 +9,7 @@ import { packages, references } from "./open-source";
 import { profile } from "./profile";
 import { projects } from "./projects";
 import { technologies } from "./technologies";
-import type { ContentCopy } from "./types";
+import type { ContentCopy, ProjectCopy, ProjectData } from "./types";
 
 const copies: Record<Locale, ContentCopy> = { en, pt, es };
 
@@ -23,7 +23,10 @@ export function getContent(locale: Locale) {
     cycle: cyclePhases.map((id) => ({ id, ...copy.cycle[id] })),
     layers: layers.map((l) => ({ ...l, ...copy.layers[l.id] })),
     stats: stats.map((s) => ({ ...s, label: copy.stats[s.id] })),
-    projects: projects.map((p) => ({ ...p, ...copy.projects[p.slug] })),
+    projects: projects.map((p): ProjectData & ProjectCopy => ({
+      ...p,
+      ...copy.projects[p.slug],
+    })),
     packages: packages.map((p) => ({ ...p, topic: copy.packages[p.name] })),
     references: references.map((r) => ({ ...r, ...copy.references[r.name] })),
     experience: {
