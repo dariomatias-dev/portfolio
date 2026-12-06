@@ -161,7 +161,7 @@ export function Hero() {
         className="absolute inset-0 -z-10"
         style={{ scale: fieldScale, opacity: fieldOpacity }}
       >
-        <FieldCanvas className="h-full w-full" />
+        <FieldCanvas className="h-full w-full" paused={!ready} />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-bg to-transparent" />
       </motion.div>
 

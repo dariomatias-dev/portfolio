@@ -2,13 +2,36 @@
 
 import { useEffect, useRef } from "react";
 
+/** Dot colors; each dot's opacity goes through `globalAlpha`. */
+const DOT = "rgb(241, 239, 247)";
+const HOT = "rgb(165, 148, 255)";
+/**
+ * Touch screens have no pointer to follow, only the slow wave, so they redraw
+ * at about 30 frames per second and leave the main thread to the page.
+ */
+const COARSE_FRAME_MS = 32;
+
 /**
  * Interactive dot lattice. Dots sit on a grid, breathe with a slow travelling
- * wave and are displaced + tinted by the pointer. Pauses when off-screen and
- * renders a single static frame under prefers-reduced-motion.
+ * wave and are displaced + tinted by the pointer. Pauses when off-screen or
+ * while `paused` (the intro still covers it), and renders a single static
+ * frame under prefers-reduced-motion.
  */
-export function FieldCanvas({ className }: { className?: string }) {
+export function FieldCanvas({
+  className,
+  paused = false,
+}: {
+  className?: string;
+  paused?: boolean;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const pausedRef = useRef(paused);
+  const wakeRef = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    pausedRef.current = paused;
+    if (!paused) wakeRef.current();
+  }, [paused]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -29,6 +52,8 @@ export function FieldCanvas({ className }: { className?: string }) {
     let rows = 0;
     let raf = 0;
     let running = false;
+    let visible = false;
+    let last = -Infinity;
     const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
 
     const resize = () => {
@@ -53,6 +78,7 @@ export function FieldCanvas({ className }: { className?: string }) {
       const radius = 170;
       const ox = (w % gap) / 2;
       const oy = (h % gap) / 2;
+      let fill = "";
 
       for (let i = 0; i < cols; i++) {
         for (let j = 0; j < rows; j++) {
@@ -70,7 +96,7 @@ export function FieldCanvas({ className }: { className?: string }) {
 
           const dx = x - pointer.x;
           const dy = y - pointer.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const dist = coarse ? radius : Math.sqrt(dx * dx + dy * dy);
           if (dist < radius) {
             const f = 1 - dist / radius;
             const ease = f * f;
@@ -82,25 +108,32 @@ export function FieldCanvas({ className }: { className?: string }) {
           }
 
           if (alpha < 0.01) continue;
-          ctx.fillStyle =
-            hot > 0.15
-              ? `rgba(165, 148, 255, ${alpha})`
-              : `rgba(241, 239, 247, ${alpha})`;
+          const color = hot > 0.15 ? HOT : DOT;
+          if (color !== fill) {
+            fill = color;
+            ctx.fillStyle = color;
+          }
+          ctx.globalAlpha = alpha;
           ctx.fillRect(x - size / 2, y - size / 2, size, size);
         }
       }
+      ctx.globalAlpha = 1;
     };
 
     const loop = (t: number) => {
-      draw(t);
+      if (!coarse || t - last >= COARSE_FRAME_MS) {
+        last = t;
+        draw(t);
+      }
       raf = requestAnimationFrame(loop);
     };
 
     const start = () => {
-      if (running || reduce) return;
+      if (running || reduce || !visible || pausedRef.current) return;
       running = true;
       raf = requestAnimationFrame(loop);
     };
+    wakeRef.current = start;
     const stop = () => {
       running = false;
       cancelAnimationFrame(raf);
@@ -122,9 +155,11 @@ export function FieldCanvas({ className }: { className?: string }) {
 
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
-    const io = new IntersectionObserver(([entry]) =>
-      entry?.isIntersecting ? start() : stop(),
-    );
+    const io = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      if (visible) start();
+      else stop();
+    });
     io.observe(canvas);
     if (!coarse) {
       window.addEventListener("pointermove", onMove, { passive: true });
@@ -136,6 +171,7 @@ export function FieldCanvas({ className }: { className?: string }) {
     resize();
 
     return () => {
+      wakeRef.current = () => {};
       stop();
       ro.disconnect();
       io.disconnect();

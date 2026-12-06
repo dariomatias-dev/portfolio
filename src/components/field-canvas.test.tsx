@@ -8,6 +8,7 @@ type Ctx = {
   fillRect: ReturnType<typeof vi.fn>;
   setTransform: ReturnType<typeof vi.fn>;
   fillStyle: string;
+  globalAlpha: number;
   styles: string[];
 };
 
@@ -33,6 +34,7 @@ beforeEach(() => {
     clearRect: vi.fn(),
     fillRect: vi.fn(),
     setTransform: vi.fn(),
+    globalAlpha: 1,
     styles,
     set fillStyle(value: string) {
       styles.push(value);
@@ -124,6 +126,47 @@ describe("FieldCanvas", () => {
     expect(ctx.clearRect).toHaveBeenCalled();
   });
 
+  it("waits while paused and starts once released", () => {
+    const { rerender } = render(<FieldCanvas paused />);
+    act(() => inView([{ isIntersecting: true }]));
+    ctx.clearRect.mockClear();
+    frames(3);
+    expect(ctx.clearRect).not.toHaveBeenCalled();
+
+    rerender(<FieldCanvas paused={false} />);
+    frames(3);
+    expect(ctx.clearRect).toHaveBeenCalled();
+  });
+
+  it("stays still when released while off screen", () => {
+    const { rerender } = render(<FieldCanvas paused />);
+    ctx.clearRect.mockClear();
+
+    rerender(<FieldCanvas paused={false} />);
+    frames(3);
+
+    expect(ctx.clearRect).not.toHaveBeenCalled();
+  });
+
+  it("sets each dot's opacity and changes color only when it must", () => {
+    render(<FieldCanvas />);
+
+    expect(ctx.styles).toEqual(["rgb(241, 239, 247)"]);
+    expect(ctx.globalAlpha).toBe(1);
+  });
+
+  it("redraws at about half the rate on touch screens", () => {
+    media({ coarse: true });
+    render(<FieldCanvas />);
+    act(() => inView([{ isIntersecting: true }]));
+    ctx.clearRect.mockClear();
+
+    frames(20);
+
+    expect(ctx.clearRect.mock.calls.length).toBeGreaterThan(5);
+    expect(ctx.clearRect.mock.calls.length).toBeLessThan(15);
+  });
+
   it("tints the dots around the pointer and lets go when it leaves", () => {
     render(<FieldCanvas />);
     act(() => inView([{ isIntersecting: true }]));
@@ -134,9 +177,7 @@ describe("FieldCanvas", () => {
       );
     });
     frames(2);
-    expect(ctx.styles.some((s) => s.startsWith("rgba(165, 148, 255"))).toBe(
-      true,
-    );
+    expect(ctx.styles.some((s) => s === "rgb(165, 148, 255)")).toBe(true);
 
     act(() => {
       document.dispatchEvent(new PointerEvent("pointerleave"));
@@ -144,9 +185,7 @@ describe("FieldCanvas", () => {
     frames(60);
     ctx.styles.length = 0;
     frames(1);
-    expect(ctx.styles.every((s) => s.startsWith("rgba(241, 239, 247"))).toBe(
-      true,
-    );
+    expect(ctx.styles.every((s) => s === "rgb(241, 239, 247)")).toBe(true);
   });
 
   it("ignores the pointer on touch screens", () => {
