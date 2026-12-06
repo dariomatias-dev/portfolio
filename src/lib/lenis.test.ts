@@ -41,4 +41,22 @@ describe("lenisRef", () => {
     expect(scroll).toHaveBeenCalledWith({ top: 300, behavior: "instant" });
     scroll.mockRestore();
   });
+
+  it("glides through Lenis when it runs, natively otherwise", () => {
+    const instance = { scrollTo: vi.fn() };
+    lenisRef.set(instance as unknown as Lenis);
+    lenisRef.glide(500);
+    expect(instance.scrollTo).toHaveBeenCalledWith(500, {
+      immediate: false,
+      force: true,
+    });
+
+    lenisRef.set(null);
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    lenisRef.glide(300);
+    expect(scroll).toHaveBeenCalledWith({ top: 300, behavior: "smooth" });
+    lenisRef.glide(200, true);
+    expect(scroll).toHaveBeenCalledWith({ top: 200, behavior: "instant" });
+    scroll.mockRestore();
+  });
 });

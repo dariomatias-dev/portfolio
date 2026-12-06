@@ -21,6 +21,21 @@ test.describe("stack", () => {
     await expect(page).toHaveURL(/\/en\/projects\/go-auth$/);
   });
 
+  test("brings the details into view on phones", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "Desktop shows the details beside the grid.");
+    await page.goto("/en#stack");
+    const section = page.locator("section#stack");
+    const detail = section.locator("#tech-detail");
+    await expect(detail).not.toBeInViewport();
+
+    await section.getByRole("button", { name: "React", exact: true }).click();
+
+    await expect(detail).toBeInViewport();
+    await expect(
+      detail.getByRole("heading", { level: 3, name: "React" }),
+    ).toBeVisible();
+  });
+
   test("focuses the search with the / shortcut", async ({ page, isMobile }) => {
     test.skip(isMobile, "Phones have no keyboard shortcut.");
     await page.goto("/pt#stack");

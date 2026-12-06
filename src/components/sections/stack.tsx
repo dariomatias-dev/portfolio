@@ -10,12 +10,16 @@ import { Eyebrow, SplitHeading } from "@/components/motion-primitives";
 import { ShowMore } from "@/components/show-more";
 import type { Project, TechLayer, Technology } from "@/content";
 import type { Locale } from "@/i18n/locales";
+import { lenisRef } from "@/lib/lenis";
 import { EASE_OUT } from "@/lib/motion";
 import { openProject } from "@/lib/project-url";
 import { cn } from "@/lib/utils";
 
 /** Tiles shown before "View all": four full rows at 3 columns, three at 4. */
 export const TECH_LIMIT = 12;
+
+/** Room left above the details when the page glides to them: the fixed header. */
+const DETAIL_OFFSET = 96;
 const layerOrder: readonly TechLayer[] = [
   "interface",
   "mobile",
@@ -311,6 +315,24 @@ export function Stack() {
   const browsing = filter === "all" && !query.trim();
   const visible = browsing && !expanded ? shown.slice(0, TECH_LIMIT) : shown;
   const gridTop = useRef<HTMLUListElement>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
+
+  /**
+   * Picks a technology. Below the large breakpoint the details sit under the
+   * grid, out of sight, so the page glides down to them.
+   */
+  const pick = (id: string) => {
+    setSelected(id);
+    const detail = detailRef.current;
+    if (!detail || window.matchMedia("(min-width: 64rem)").matches) return;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    lenisRef.glide(
+      detail.getBoundingClientRect().top + window.scrollY - DETAIL_OFFSET,
+      reduce,
+    );
+  };
 
   return (
     <section
@@ -360,7 +382,7 @@ export function Stack() {
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Escape") setQuery("");
-                    if (e.key === "Enter" && shown[0]) setSelected(shown[0].id);
+                    if (e.key === "Enter" && shown[0]) pick(shown[0].id);
                   }}
                   placeholder={t("placeholder")}
                   className="h-14 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
@@ -464,7 +486,7 @@ export function Stack() {
                           type="button"
                           aria-pressed={on}
                           aria-controls="tech-detail"
-                          onClick={() => setSelected(x.id)}
+                          onClick={() => pick(x.id)}
                           className={cn(
                             "group relative flex aspect-square w-full flex-col items-center justify-center gap-2.5 overflow-hidden rounded-2xl border transition-colors duration-300",
                             on
@@ -528,6 +550,7 @@ export function Stack() {
 
           <div className="lg:col-span-7">
             <div
+              ref={detailRef}
               id="tech-detail"
               className="relative overflow-hidden rounded-3xl border border-line bg-raised p-7 md:p-10 lg:sticky lg:top-28"
               aria-live="polite"

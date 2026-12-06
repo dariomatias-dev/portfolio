@@ -102,6 +102,61 @@ describe("Stack", () => {
     expect(within(detail).getByText("Camada de interface")).toBeInTheDocument();
   });
 
+  it("glides to the details when they sit below the grid", async () => {
+    renderWithIntl(<Stack />, { locale: "pt" });
+    const detail = document.getElementById("tech-detail")!;
+    vi.spyOn(detail, "getBoundingClientRect").mockReturnValue({
+      top: 900,
+    } as DOMRect);
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+    await userEvent.click(
+      within(document.getElementById("tech-grid")!).getByRole("button", {
+        name: "Go",
+      }),
+    );
+
+    expect(scroll).toHaveBeenCalledWith({ top: 804, behavior: "smooth" });
+    scroll.mockRestore();
+  });
+
+  it("glides to the details when Enter picks the first match", async () => {
+    renderWithIntl(<Stack />, { locale: "pt" });
+    const detail = document.getElementById("tech-detail")!;
+    vi.spyOn(detail, "getBoundingClientRect").mockReturnValue({
+      top: 700,
+    } as DOMRect);
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+    await userEvent.type(
+      screen.getByRole("searchbox", { name: "Buscar tecnologia" }),
+      "react{Enter}",
+    );
+
+    expect(scroll).toHaveBeenCalledWith({ top: 604, behavior: "smooth" });
+    scroll.mockRestore();
+  });
+
+  it("stays in place when the details sit beside the grid", async () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      ...original(query),
+      matches: query.includes("min-width"),
+    })) as typeof window.matchMedia;
+    renderWithIntl(<Stack />, { locale: "pt" });
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+
+    await userEvent.click(
+      within(document.getElementById("tech-grid")!).getByRole("button", {
+        name: "Go",
+      }),
+    );
+
+    expect(scroll).not.toHaveBeenCalled();
+    scroll.mockRestore();
+    window.matchMedia = original;
+  });
+
   it("opens a project that uses the technology", async () => {
     renderWithIntl(<Stack />);
     const flutter = technologies[0]!;

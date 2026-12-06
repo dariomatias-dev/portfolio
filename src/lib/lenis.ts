@@ -22,4 +22,16 @@ export const lenisRef = {
     instance.resize();
     instance.scrollTo(top, { immediate: true, force: true });
   },
+  /**
+   * Glides to a scroll position. Lenis drives the animation frame by frame,
+   * so leftover touch momentum or its own easing cannot cut it short.
+   */
+  glide(top: number, immediate = false) {
+    if (!instance)
+      return window.scrollTo({
+        top,
+        behavior: immediate ? "instant" : "smooth",
+      });
+    instance.scrollTo(top, { immediate, force: true });
+  },
 };
