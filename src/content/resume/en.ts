@@ -1,7 +1,7 @@
 import type { ResumeCopy } from "./types";
 
 export const en: ResumeCopy = {
-  filename: "resume-dario-matias.pdf",
+  filename: "Dario-Matias-Resume.pdf",
   title: "Résumé",
   label: "RÉSUMÉ",
   keywords:

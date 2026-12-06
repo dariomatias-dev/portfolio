@@ -2,9 +2,9 @@ import { expect, test } from "./fixtures";
 
 test.describe("resume", () => {
   for (const [locale, file] of [
-    ["en", "resume-dario-matias.pdf"],
-    ["pt", "curriculo-dario-matias.pdf"],
-    ["es", "curriculum-dario-matias.pdf"],
+    ["en", "Dario-Matias-Resume.pdf"],
+    ["pt", "Dario-Matias-Curriculo.pdf"],
+    ["es", "Dario-Matias-Curriculum.pdf"],
   ] as const) {
     test(`serves the PDF in ${locale}`, async ({ request }) => {
       const response = await request.get(`/${locale}/resume.pdf`);

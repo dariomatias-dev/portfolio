@@ -27,7 +27,7 @@ describe("resumeResponse", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("Content-Type")).toBe("application/pdf");
     expect(response.headers.get("Content-Disposition")).toBe(
-      'inline; filename="curriculum-dario-matias.pdf"',
+      'inline; filename="Dario-Matias-Curriculum.pdf"',
     );
     const bytes = new Uint8Array(await response.arrayBuffer());
     expect(new TextDecoder().decode(bytes.slice(0, 5))).toBe("%PDF-");
