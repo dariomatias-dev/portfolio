@@ -260,7 +260,7 @@ export function Cycle() {
         <ol
           tabIndex={0}
           aria-label={t("steps")}
-          className="no-scrollbar mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 md:scroll-px-10 md:px-10 print:grid print:grid-cols-2 print:overflow-visible"
+          className="no-scrollbar mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto overflow-y-hidden px-5 pb-4 md:scroll-px-10 md:px-10 print:grid print:grid-cols-2 print:overflow-visible"
         >
           {cycle.map((p, i) => (
             <Reveal
