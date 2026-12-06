@@ -6,6 +6,7 @@ import { useEffect } from "react";
 
 import { TOP_ID } from "@/content/navigation";
 import { introStore, useIntroDone } from "@/lib/intro";
+import { upgradeLegacyHash } from "@/lib/legacy";
 import { lenisRef } from "@/lib/lenis";
 
 /**
@@ -16,6 +17,7 @@ import { lenisRef } from "@/lib/lenis";
  * its way), so the caller can try again.
  */
 export function restoreHashTarget() {
+  upgradeLegacyHash();
   const id = decodeURIComponent(location.hash.slice(1));
   const target = id ? document.getElementById(id) : null;
   if (!target) return true;
