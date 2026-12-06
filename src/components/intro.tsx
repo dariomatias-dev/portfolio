@@ -101,8 +101,7 @@ export function Intro({ name, role }: { name: string; role: string }) {
           lenisRef.start();
           try {
             sessionStorage.setItem(INTRO_SEEN_KEY, "1");
-          } catch {
-          }
+          } catch {}
         }, 1400),
       );
     };

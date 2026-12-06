@@ -6,7 +6,6 @@ import type { packages, references } from "./open-source";
 import type { projects } from "./projects";
 import type { technologies } from "./technologies";
 
-
 export type TechLayer = "interface" | "mobile" | "services" | "data" | "infra";
 
 export type ProjectCategory = "web" | "mobile" | "backend";
@@ -82,7 +81,6 @@ export type TechnologyData = {
   aliases?: readonly string[];
 };
 
-
 export type AreaId = (typeof areas)[number]["id"];
 export type CyclePhaseId = (typeof cyclePhases)[number];
 export type StatId = (typeof stats)[number]["id"];
@@ -92,7 +90,6 @@ export type ReferenceName = (typeof references)[number]["name"];
 export type TimelineYear = (typeof timelineYears)[number];
 export type TechnologyId = (typeof technologies)[number]["id"];
 export type ExperiencePhaseId = (typeof experience)["phases"][number]["id"];
-
 
 export type CaseStudy = {
   problem: string;
