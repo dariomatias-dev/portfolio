@@ -13,4 +13,13 @@ export const lenisRef = {
   start() {
     instance?.start();
   },
+  /**
+   * Jumps straight to a scroll position, keeping Lenis in step with it. Lenis
+   * measures the page first, as streamed content may have grown it.
+   */
+  jump(top: number) {
+    if (!instance) return window.scrollTo({ top, behavior: "instant" });
+    instance.resize();
+    instance.scrollTo(top, { immediate: true, force: true });
+  },
 };

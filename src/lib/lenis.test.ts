@@ -24,4 +24,21 @@ describe("lenisRef", () => {
       lenisRef.start();
     }).not.toThrow();
   });
+
+  it("jumps through Lenis when it runs, natively otherwise", () => {
+    const instance = { scrollTo: vi.fn(), resize: vi.fn() };
+    lenisRef.set(instance as unknown as Lenis);
+    lenisRef.jump(500);
+    expect(instance.resize).toHaveBeenCalledOnce();
+    expect(instance.scrollTo).toHaveBeenCalledWith(500, {
+      immediate: true,
+      force: true,
+    });
+
+    lenisRef.set(null);
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    lenisRef.jump(300);
+    expect(scroll).toHaveBeenCalledWith({ top: 300, behavior: "instant" });
+    scroll.mockRestore();
+  });
 });

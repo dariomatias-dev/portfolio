@@ -23,8 +23,7 @@ export function restoreHashTarget() {
     return false;
   if (window.scrollY > 0) return true;
   const top = target.getBoundingClientRect().top;
-  if (Math.abs(top) >= 120)
-    window.scrollTo({ top: top + window.scrollY - 24, behavior: "instant" });
+  if (Math.abs(top) >= 120) lenisRef.jump(top + window.scrollY - 24);
   return true;
 }
 

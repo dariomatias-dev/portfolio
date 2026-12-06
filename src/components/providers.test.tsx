@@ -22,6 +22,7 @@ vi.mock("lenis", () => ({
     start = vi.fn();
     stop = vi.fn();
     scrollTo = vi.fn();
+    resize = vi.fn();
     destroy = vi.fn();
     constructor() {
       lenis.instances.push(this);
@@ -156,8 +157,12 @@ describe("Providers", () => {
     act(() => introStore.finish());
 
     await waitFor(() =>
-      expect(scroll).toHaveBeenCalledWith({ top: 1976, behavior: "instant" }),
+      expect(lenis.instances[0]!.scrollTo).toHaveBeenCalledWith(1976, {
+        immediate: true,
+        force: true,
+      }),
     );
+    expect(scroll).not.toHaveBeenCalled();
     expect(lenis.instances[0]!.start).toHaveBeenCalled();
   });
 });

@@ -23,13 +23,15 @@ test.describe("journey", () => {
     await page.goto("/en#journey");
     const items = page.locator("section#journey li[data-state]");
     await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+    await expect(page.locator("section#journey")).toBeInViewport();
     await page.mouse.move(300, 300);
 
-    for (let step = 0; step < 8; step++) {
+    await expect(async () => {
       await page.mouse.wheel(0, 300);
-      await page.waitForTimeout(300);
-    }
-
+      await expect(items.last()).toHaveAttribute("data-state", "active", {
+        timeout: 500,
+      });
+    }).toPass({ timeout: 15_000 });
     await expect(items.last()).toHaveAttribute("data-state", "active");
     await expect(items.first()).toHaveAttribute("data-state", "done");
   });
