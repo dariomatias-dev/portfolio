@@ -38,7 +38,9 @@ for (const { locale, lang, role } of locales) {
       await expect(
         page.getByRole("heading", { level: 1, name: "Dário Matias" }),
       ).toBeVisible();
-      await expect(page.getByText(role, { exact: true })).toBeVisible();
+      await expect(
+        page.getByRole("main").getByText(role, { exact: true }),
+      ).toBeVisible();
       await expect(page).toHaveTitle(`Dário Matias | ${role}`);
     });
 
@@ -81,7 +83,7 @@ test.describe("not found", () => {
     expect(response?.status()).toBe(404);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Esta etapa ficou fora do ciclo.",
+      "Esta página não existe.",
     );
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
