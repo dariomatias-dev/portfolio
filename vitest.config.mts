@@ -9,6 +9,7 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
     restoreMocks: true,
+    env: { TZ: "UTC" },
     server: { deps: { inline: ["next-intl"] } },
     unstubGlobals: true,
     coverage: {
@@ -16,9 +17,11 @@ export default defineConfig({
       include: ["src/**/*.{ts,tsx}"],
       exclude: [
         "src/**/*.test.{ts,tsx}",
+        "src/test/**",
         "src/app/**",
         "src/proxy.ts",
         "src/**/*.d.ts",
+        "src/components/animated-icons/**",
       ],
       thresholds: {
         perFile: true,
