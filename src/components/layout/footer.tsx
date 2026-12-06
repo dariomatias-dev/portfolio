@@ -25,6 +25,7 @@ import { sectionIds, socials, TOP_ID } from "@/content/navigation";
 import { profile } from "@/content/profile";
 import { EASE_OUT } from "@/lib/motion";
 import { ProjectLink } from "@/lib/project-url";
+import { resumePath } from "@/lib/resume/path";
 
 function Column({
   title,
@@ -219,7 +220,9 @@ function LastCommit() {
 export function Footer() {
   const t = useTranslations("footer");
   const tSections = useTranslations("sections");
-  const { profile: localized, projects } = getContent(useLocale());
+  const tAll = useTranslations();
+  const locale = useLocale();
+  const { profile: localized, projects } = getContent(locale);
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-sunken">
@@ -256,6 +259,9 @@ export function Footer() {
                 {tSections(`${id}.label`)}
               </FooterLink>
             ))}
+            <FooterLink href={resumePath(locale)} external>
+              {tAll("common.resume")}
+            </FooterLink>
           </Column>
         </div>
         <div className="hidden sm:block lg:col-span-2">

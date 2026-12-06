@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 
+import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { alternates } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
+import { resumePath } from "@/lib/resume/path";
 
 type Href = Parameters<typeof alternates>[0];
 
@@ -17,12 +19,17 @@ const entry = (href: Href, priority: number) =>
     };
   });
 
-/** The home page and every project route, in every locale. */
+/** The home page, every project route and the résumé, in every locale. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...entry("/", 1),
     ...projects.flatMap((p) =>
       entry({ pathname: "/projects/[slug]", params: { slug: p.slug } }, 0.7),
     ),
+    ...routing.locales.map((locale) => ({
+      url: `${profile.site}${resumePath(locale)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
   ];
 }

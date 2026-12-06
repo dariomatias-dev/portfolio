@@ -17,7 +17,10 @@
   },
   "common": {
     "opensInNewTab": "(se abre en una pestaña nueva)",
-    "home": "Dário Matias, inicio"
+    "home": "Dário Matias, inicio",
+    "resume": "Currículum (PDF)",
+    "resumeLong": "Currículum en PDF",
+    "resumeShort": "Currículum PDF"
   },
   "layout": {
     "skipToContent": "Saltar al contenido"

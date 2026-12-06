@@ -28,7 +28,10 @@ describe("Footer", () => {
       within(nav)
         .getAllByRole("link")
         .map((l) => l.getAttribute("href")),
-    ).toEqual(sectionIds.map((id) => `#${id}`));
+    ).toEqual([...sectionIds.map((id) => `#${id}`), "/en/resume.pdf"]);
+    expect(
+      within(nav).getByRole("link", { name: /Résumé \(PDF\)/ }),
+    ).toHaveAttribute("target", "_blank");
 
     for (const s of socials) {
       const link = screen.getByRole("link", { name: new RegExp(s.label) });

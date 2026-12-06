@@ -19,6 +19,7 @@ import {
 } from "@/components/icons";
 import { LanguageSwitch } from "@/components/language-switch";
 import { LocalTime } from "@/components/local-time";
+import { ResumeLink } from "@/components/resume-link";
 import { Logo } from "@/components/logo";
 import { getContent, mailto } from "@/content";
 import {
@@ -177,6 +178,7 @@ export function Header() {
               <span className="label-mono">
                 <LocalTime />
               </span>
+              <ResumeLink className="label-mono" label="short" />
             </span>
           </div>
         </motion.div>
@@ -545,6 +547,10 @@ export function Header() {
                     <p className="mt-2 text-sm text-muted">
                       {localized.location}
                     </p>
+                    <ResumeLink
+                      className="mt-4 text-sm hover:text-accent"
+                      label="long"
+                    />
                   </div>
                   <div>
                     <p className="label-mono">{t("profiles")}</p>

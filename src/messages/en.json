@@ -17,7 +17,10 @@
   },
   "common": {
     "opensInNewTab": "(opens in a new tab)",
-    "home": "Dário Matias, home"
+    "home": "Dário Matias, home",
+    "resume": "Résumé (PDF)",
+    "resumeLong": "Résumé as PDF",
+    "resumeShort": "Résumé PDF"
   },
   "layout": {
     "skipToContent": "Skip to content"

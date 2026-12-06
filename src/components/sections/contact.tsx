@@ -22,6 +22,7 @@ import {
   socialIcon,
 } from "@/components/icons";
 import { LocalTime } from "@/components/local-time";
+import { ResumeLink } from "@/components/resume-link";
 import { Eyebrow } from "@/components/motion-primitives";
 import { Sparkle } from "@/components/shapes";
 import { getContent, mailto } from "@/content";
@@ -223,6 +224,10 @@ export function Contact() {
                 {copied ? t("announcement") : ""}
               </span>
             </button>
+            <ResumeLink
+              className="h-[3.25rem] rounded-full border border-line-strong px-5 text-sm text-fg hover:border-fg"
+              label="long"
+            />
           </div>
 
           <ul
