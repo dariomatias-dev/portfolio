@@ -81,6 +81,16 @@
     "step": "Step {n}: {verb}",
     "steps": "The six steps of the cycle"
   },
+  "quotes": {
+    "title": "Principles I bring to work",
+    "label": "Principles",
+    "carousel": "carousel",
+    "slide": "Quote {n}: {author}",
+    "pause": "Pause quotes",
+    "resume": "Resume quotes",
+    "previous": "Previous quote",
+    "next": "Next quote"
+  },
   "projects": {
     "title": "Products taken from draft to production.",
     "intro": "{count, plural, one {One highlight} =2 {Two highlights} =3 {Three highlights} other {# highlights}} and the full archive, filterable by area. Click any project to see the details.",
@@ -197,6 +207,19 @@
     "repositoryOf": "{name} repository",
     "references": "Reference projects",
     "repositories": "{count, plural, one {{padded} repository} other {{padded} repositories}}"
+  },
+  "journey": {
+    "title": "Building since 2022. In production since 2024.",
+    "current": "Current experience",
+    "contracts": "Contracts",
+    "period": "{start} · {end}",
+    "present": "Present",
+    "education": "Education",
+    "degree": "Associate degree in Systems Analysis and Development",
+    "institution": "Federal Institute of Paraíba",
+    "progress": "Course progress",
+    "semester": "{current, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} of {total} semesters",
+    "milestones": "Milestones by year"
   },
   "header": {
     "available": "Open to conversations and opportunities",

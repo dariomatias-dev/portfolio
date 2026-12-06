@@ -86,6 +86,16 @@
     "step": "Etapa {n}: {verb}",
     "steps": "Las seis etapas del ciclo"
   },
+  "quotes": {
+    "title": "Principios que llevo al trabajo",
+    "label": "Principios",
+    "carousel": "carrusel",
+    "slide": "Cita {n}: {author}",
+    "pause": "Pausar citas",
+    "resume": "Reanudar citas",
+    "previous": "Cita anterior",
+    "next": "Cita siguiente"
+  },
   "projects": {
     "title": "Productos llevados del borrador a producción.",
     "intro": "{count, plural, one {Un destacado} =2 {Dos destacados} =3 {Tres destacados} other {# destacados}} y el archivo completo, filtrable por área. Haz clic en cualquier proyecto para ver los detalles.",
@@ -202,6 +212,19 @@
     "repositoryOf": "Repositorio de {name}",
     "references": "Proyectos de referencia",
     "repositories": "{count, plural, one {{padded} repositorio} other {{padded} repositorios}}"
+  },
+  "journey": {
+    "title": "Construyendo desde 2022. En producción desde 2024.",
+    "current": "Experiencia actual",
+    "contracts": "Contratos",
+    "period": "{start} · {end}",
+    "present": "Actual",
+    "education": "Formación",
+    "degree": "Tecnólogo en Análisis y Desarrollo de Sistemas",
+    "institution": "Instituto Federal de Paraíba",
+    "progress": "Progreso del curso",
+    "semester": "{current}.º de {total} semestres",
+    "milestones": "Hitos por año"
   },
   "header": {
     "available": "Abierto a conversaciones y oportunidades",

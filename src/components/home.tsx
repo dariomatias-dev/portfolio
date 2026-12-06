@@ -10,10 +10,23 @@ import { Cycle } from "@/components/sections/cycle";
 import { Hero } from "@/components/sections/hero";
 import { OpenSource } from "@/components/sections/open-source";
 import { Projects } from "@/components/sections/projects";
+import { Quotes } from "@/components/sections/quotes";
 import { Stack } from "@/components/sections/stack";
+import { Timeline } from "@/components/sections/timeline";
 import { Tape } from "@/components/tape";
 import { getContent, type ProjectSlug } from "@/content";
 import type { LiveData } from "@/lib/live-data";
+
+/** Names on the second tape, before the contact. */
+const tapeTechnologies = [
+  "Next.js",
+  "Flutter",
+  "Spring Boot",
+  "Go",
+  "TypeScript",
+  "PostgreSQL",
+  "Docker",
+];
 
 /** The one-page site. Sections are added as they are ported. */
 export function Home({
@@ -36,9 +49,12 @@ export function Home({
           <Tape words={cycle.map((p) => p.verb)} />
           <About />
           <Cycle />
+          <Quotes />
           <Projects initialProject={initialProject} />
           <Stack />
           <OpenSource />
+          <Timeline />
+          <Tape words={tapeTechnologies} />
         </Suspense>
       </main>
       <Footer />
