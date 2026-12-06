@@ -9,6 +9,7 @@ import { About } from "@/components/sections/about";
 import { Cycle } from "@/components/sections/cycle";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
+import { Stack } from "@/components/sections/stack";
 import { Tape } from "@/components/tape";
 import { getContent, type ProjectSlug } from "@/content";
 import type { LiveData } from "@/lib/live-data";
@@ -35,6 +36,7 @@ export function Home({
           <About />
           <Cycle />
           <Projects initialProject={initialProject} />
+          <Stack />
         </Suspense>
       </main>
       <Footer />

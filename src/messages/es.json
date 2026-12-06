@@ -165,6 +165,27 @@
     "slide": "Captura",
     "position": "{index} de {total}"
   },
+  "stack": {
+    "title": "Explora las herramientas detrás de los productos.",
+    "intro": "{count} tecnologías organizadas por capa. Elige una para ver qué es, cómo la uso y dónde aparece en mis proyectos.",
+    "search": "Buscar tecnología",
+    "placeholder": "Flutter, Go, PostgreSQL...",
+    "clear": "Limpiar búsqueda",
+    "matches": "{shown} de {total}",
+    "shortcut": "Pulsa / para buscar",
+    "filter": "Filtrar por capa",
+    "showAll": "Ver todas las tecnologías",
+    "showLess": "Mostrar menos",
+    "empty": "No se encontró ninguna tecnología para “{query}”.",
+    "layer": "Capa de {layer}",
+    "since": "En uso desde",
+    "inProjects": "En proyectos",
+    "studies": "Estudios y trabajo",
+    "appearsIn": "Aparece en",
+    "site": "Sitio oficial",
+    "docs": "Documentación",
+    "years": "{years, plural, =0 {este año} one {hace # año} other {hace # años}}"
+  },
   "header": {
     "available": "Abierto a conversaciones y oportunidades",
     "mainNav": "Principal",

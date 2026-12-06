@@ -9,7 +9,13 @@ import { packages, references } from "./open-source";
 import { profile } from "./profile";
 import { projects } from "./projects";
 import { technologies } from "./technologies";
-import type { ContentCopy, ProjectCopy, ProjectData } from "./types";
+import type {
+  ContentCopy,
+  ProjectCopy,
+  ProjectData,
+  TechnologyCopy,
+  TechnologyData,
+} from "./types";
 
 const copies: Record<Locale, ContentCopy> = { en, pt, es };
 
@@ -41,7 +47,7 @@ export function getContent(locale: Locale) {
     },
     timeline: timelineYears.map((year) => ({ year, ...copy.timeline[year] })),
     quotes: copy.quotes,
-    technologies: technologies.map((t) => ({
+    technologies: technologies.map((t): TechnologyData & TechnologyCopy => ({
       ...t,
       ...copy.technologies[t.id],
     })),

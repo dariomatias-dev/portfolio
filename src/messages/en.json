@@ -160,6 +160,27 @@
     "slide": "Capture",
     "position": "{index} of {total}"
   },
+  "stack": {
+    "title": "Explore the tools behind the products.",
+    "intro": "{count} technologies organized by layer. Pick one to see what it is, how I use it and where it shows up in my projects.",
+    "search": "Search technology",
+    "placeholder": "Flutter, Go, PostgreSQL...",
+    "clear": "Clear search",
+    "matches": "{shown} of {total}",
+    "shortcut": "Press / to search",
+    "filter": "Filter by layer",
+    "showAll": "View all technologies",
+    "showLess": "Show less",
+    "empty": "No technology found for “{query}”.",
+    "layer": "{layer} layer",
+    "since": "Using since",
+    "inProjects": "In projects",
+    "studies": "Studies and work",
+    "appearsIn": "Appears in",
+    "site": "Official site",
+    "docs": "Documentation",
+    "years": "{years, plural, =0 {this year} one {# year ago} other {# years ago}}"
+  },
   "header": {
     "available": "Open to conversations and opportunities",
     "mainNav": "Main",
