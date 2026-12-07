@@ -112,6 +112,14 @@ function useActiveSection() {
   return active;
 }
 
+/**
+ * Floating chip look on phones once the header leaves the top: the menu
+ * button floats on its own beside the logo, with the page visible between
+ * them, instead of a full-width bar.
+ */
+const FLOAT_CHIP =
+  "max-md:bg-[#0d0c14]/90 max-md:shadow-[0_10px_30px_-14px_rgb(0_0_0/0.9)] max-md:backdrop-blur-xl";
+
 export function Header() {
   const t = useTranslations("header");
   const tSections = useTranslations("sections");
@@ -190,7 +198,7 @@ export function Header() {
         <div
           className={cn(
             "transition-[padding] duration-500 ease-out-expo",
-            scrolled ? "pt-2.5" : "pt-0",
+            scrolled ? "md:pt-2.5" : "md:pt-0",
           )}
         >
           <div className="container-page">
@@ -198,14 +206,14 @@ export function Header() {
               className={cn(
                 "relative mx-auto rounded-full border transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-out-expo",
                 scrolled
-                  ? "max-w-[64rem] border-white/[0.08] bg-[#0d0c14]/75 pr-1.5 pl-2 shadow-[0_24px_60px_-28px_rgb(0_0_0/0.95),inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-2xl backdrop-saturate-150"
+                  ? "max-w-[64rem] border-white/[0.08] bg-[#0d0c14]/75 pr-1.5 pl-2 shadow-[0_24px_60px_-28px_rgb(0_0_0/0.95),inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-2xl backdrop-saturate-150 max-md:border-transparent max-md:bg-transparent max-md:px-0 max-md:shadow-none max-md:backdrop-filter-none"
                   : "max-w-full border-transparent px-0",
               )}
             >
               <span
                 aria-hidden
                 className={cn(
-                  "pointer-events-none absolute inset-x-[18%] -top-px h-px bg-gradient-to-r from-transparent via-lilac/50 to-transparent transition-opacity duration-700",
+                  "pointer-events-none absolute inset-x-[18%] -top-px hidden h-px bg-gradient-to-r from-transparent via-lilac/50 to-transparent transition-opacity duration-700 md:block",
                   scrolled ? "opacity-100" : "opacity-0",
                 )}
               />
@@ -213,7 +221,7 @@ export function Header() {
                 aria-label={t("mainNav")}
                 className={cn(
                   "flex items-center justify-between gap-6 transition-[height] duration-500 ease-out-expo",
-                  scrolled ? "h-[3.25rem]" : "h-16 md:h-[4.5rem]",
+                  scrolled ? "h-16 md:h-[3.25rem]" : "h-16 md:h-[4.5rem]",
                 )}
               >
                 <a
@@ -225,7 +233,7 @@ export function Header() {
                   <HeaderMark
                     className={cn(
                       "drop-shadow-[0_6px_18px_rgb(165_148_255/0.35)] transition-[width,height] duration-500 ease-out-expo",
-                      scrolled ? "h-8 w-8" : "h-10 w-10",
+                      scrolled ? "h-10 w-10 md:h-8 md:w-8" : "h-10 w-10",
                     )}
                   />
                   <span className="hidden flex-col leading-none sm:flex">
@@ -309,7 +317,7 @@ export function Header() {
                     className={cn(
                       "group flex items-center gap-3 rounded-full border pr-1.5 pl-4 transition-[height,border-color] duration-500 ease-out-expo hover:border-fg",
                       scrolled
-                        ? "h-9 border-white/10"
+                        ? `h-10 border-white/10 md:h-9 ${FLOAT_CHIP}`
                         : "h-10 border-line-strong",
                     )}
                   >

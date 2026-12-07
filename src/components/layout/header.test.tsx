@@ -207,14 +207,24 @@ describe("Header", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
-  it("turns compact once the page scrolls", async () => {
+  it("turns compact on wide screens once the page scrolls", async () => {
     renderWithIntl(<Header />);
     const nav = screen.getByRole("navigation", { name: "Main" });
-    expect(nav).toHaveClass("h-16");
+    expect(nav).toHaveClass("h-16", "md:h-[4.5rem]");
 
     await scrollTo(100);
 
-    expect(nav).toHaveClass("h-[3.25rem]");
+    expect(nav).toHaveClass("h-16", "md:h-[3.25rem]");
+  });
+
+  it("floats the menu as a chip on phones once the page scrolls", async () => {
+    renderWithIntl(<Header />);
+    const menu = screen.getByRole("button", { name: /Menu/ });
+    expect(menu).not.toHaveClass("max-md:backdrop-blur-xl");
+
+    await scrollTo(100);
+
+    expect(menu).toHaveClass("h-10", "max-md:backdrop-blur-xl");
   });
 
   it("opens the menu with the current section previewed", async () => {
