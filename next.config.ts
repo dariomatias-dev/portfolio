@@ -6,6 +6,12 @@ import { legacyRedirects } from "./src/lib/legacy";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  images: {
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [640, 960, 1440],
+    imageSizes: [160, 320],
+  },
   redirects: async () => legacyRedirects(),
 };
 

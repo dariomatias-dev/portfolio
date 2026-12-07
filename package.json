@@ -21,6 +21,7 @@
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install --with-deps chromium",
     "test:lighthouse": "lhci autorun",
+    "images": "node scripts/images.mjs",
     "prepare": "husky"
   },
   "dependencies": {
@@ -61,6 +62,7 @@
     "lint-staged": "17.6.3",
     "prettier": "3.10.2",
     "prettier-plugin-tailwindcss": "0.8.1",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "8.4.1",
