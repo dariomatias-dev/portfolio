@@ -15,6 +15,7 @@ import { FieldCanvas } from "@/components/field-canvas";
 
 import { TOP_ID, type SectionId } from "@/content/navigation";
 import { useIntroDone } from "@/lib/intro";
+import { useMediaRef } from "@/lib/use-media-ref";
 import { useEggs } from "@/lib/eggs";
 import { EASE_OUT } from "@/lib/motion";
 import { detachSpaces } from "@/lib/rich-text";
@@ -119,21 +120,6 @@ function RotatingWord({ words }: { words: readonly string[] }) {
   );
 }
 
-/** Live match for the medium breakpoint, where the role moves beside the name. */
-function useWide() {
-  const wide = useRef(true);
-  useEffect(() => {
-    const query = window.matchMedia("(min-width: 48rem)");
-    const sync = () => {
-      wide.current = query.matches;
-    };
-    sync();
-    query.addEventListener("change", sync);
-    return () => query.removeEventListener("change", sync);
-  }, []);
-  return wide;
-}
-
 export function Hero() {
   const t = useTranslations("hero");
   const tSections = useTranslations("sections");
@@ -148,7 +134,7 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const wide = useWide();
+  const wide = useMediaRef("(min-width: 48rem)");
   /**
    * On wide screens the role sits beside the name and drifts against the
    * cut. Stacked on phones, it stays with the name as one block, so neither

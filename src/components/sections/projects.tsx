@@ -26,6 +26,7 @@ import { stackIcon } from "@/content/technologies";
 import { languageTags } from "@/i18n/metadata";
 import { EASE_OUT } from "@/lib/motion";
 import { closeProject, openProject, useOpenProject } from "@/lib/project-url";
+import { useMediaRef } from "@/lib/use-media-ref";
 import { cn } from "@/lib/utils";
 
 const loadSheet = () => import("@/components/project-sheet");
@@ -176,7 +177,15 @@ function Featured({
     [0, 0.45, 0.7],
     [flip ? 6 : -6, 0, 0],
   );
-  const y = useTransform(scrollYProgress, [0, 0.45, 1], [120, 0, -50]);
+  const wide = useMediaRef("(min-width: 64rem)");
+  /**
+   * Beside the text on wide screens, the media rises from well below. Stacked
+   * above the text on phones, it moves less, so it never covers the text.
+   */
+  const y = useTransform(scrollYProgress, (v) => {
+    const [from, to] = wide.current ? [120, -50] : [24, -12];
+    return v < 0.45 ? from * (1 - v / 0.45) : (to * (v - 0.45)) / 0.55;
+  });
   const numY = useTransform(scrollYProgress, [0, 1], ["40%", "-40%"]);
   const clip = useTransform(
     scrollYProgress,
@@ -323,7 +332,7 @@ function Archive({
           <div
             role="group"
             aria-label={t("projects.filter")}
-            className="flex flex-wrap gap-1 rounded-full border border-line bg-raised/60 p-1"
+            className="flex gap-0.5 rounded-full border border-line bg-raised/60 p-1 sm:gap-1"
           >
             {filters.map((id) => (
               <button
@@ -332,7 +341,7 @@ function Archive({
                 aria-pressed={filter === id}
                 onClick={() => setFilter(id)}
                 className={cn(
-                  "relative rounded-full px-4 py-2 text-sm transition-colors",
+                  "relative flex-auto rounded-full px-1.5 py-2 text-xs whitespace-nowrap transition-colors min-[360px]:text-[0.8125rem] sm:flex-none sm:px-4 sm:text-sm",
                   filter === id ? "text-bg" : "text-muted hover:text-fg",
                 )}
               >
