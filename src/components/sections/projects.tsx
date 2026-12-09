@@ -8,7 +8,8 @@ import {
   useTransform,
 } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useContent } from "@/components/content-provider";
 import {
@@ -18,7 +19,6 @@ import {
 } from "@/components/icons";
 import { Eyebrow, Reveal, SplitHeading } from "@/components/motion-primitives";
 import { ProjectMedia } from "@/components/project-media";
-import { ProjectSheet } from "@/components/project-sheet";
 import { RepoMeta } from "@/components/repo-meta";
 import { ShowMore } from "@/components/show-more";
 import type { Project, ProjectCategory, ProjectSlug } from "@/content";
@@ -27,6 +27,13 @@ import { languageTags } from "@/i18n/metadata";
 import { EASE_OUT } from "@/lib/motion";
 import { closeProject, openProject, useOpenProject } from "@/lib/project-url";
 import { cn } from "@/lib/utils";
+
+const loadSheet = () => import("@/components/project-sheet");
+/**
+ * The details sheet, with its gallery, loads on its own: the page renders
+ * without it and fetches it once idle, or right away for a project link.
+ */
+const ProjectSheet = dynamic(() => loadSheet().then((m) => m.ProjectSheet));
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -215,7 +222,7 @@ function Featured({
             {t("projects.viewDetailsOf", { name: project.name })}
           </span>
           <span aria-hidden className="block aspect-[4/3] md:aspect-[16/10]">
-            <ProjectMedia project={project} priority={index === 0} />
+            <ProjectMedia project={project} />
           </span>
           <span
             aria-hidden
@@ -481,6 +488,12 @@ export function Projects({ initialProject }: { initialProject?: ProjectSlug }) {
   const featured = projects.filter((p) => p.featured);
   const openSlug = useOpenProject(initialProject);
   const found = openSlug ? projects.findIndex((p) => p.slug === openSlug) : -1;
+  const [sheetUsed, setSheetUsed] = useState(found >= 0);
+  if (found >= 0 && !sheetUsed) setSheetUsed(true);
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1500));
+    idle(() => void loadSheet());
+  }, []);
   const open = (slug: string) => openProject(slug, locale);
 
   return (
@@ -519,12 +532,14 @@ export function Projects({ initialProject }: { initialProject?: ProjectSlug }) {
 
         <Archive items={projects} onOpen={open} />
       </div>
-      <ProjectSheet
-        list={projects}
-        index={found >= 0 ? found : null}
-        onClose={() => closeProject(locale)}
-        onNavigate={(i) => open(projects[i]!.slug)}
-      />
+      {sheetUsed && (
+        <ProjectSheet
+          list={projects}
+          index={found >= 0 ? found : null}
+          onClose={() => closeProject(locale)}
+          onNavigate={(i) => open(projects[i]!.slug)}
+        />
+      )}
     </section>
   );
 }

@@ -89,7 +89,7 @@ describe("Projects", () => {
     );
     expect(window.location.pathname).toBe("/en/projects/elevasign");
     expect(
-      screen.getByRole("dialog", { name: "ElevaSign" }),
+      await screen.findByRole("dialog", { name: "ElevaSign" }),
     ).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "Close" }));
@@ -118,7 +118,7 @@ describe("Projects", () => {
     renderWithIntl(<Projects initialProject="elevasign" />);
 
     await userEvent.click(
-      screen.getByRole("button", { name: "Next project: SQL Studio" }),
+      await screen.findByRole("button", { name: "Next project: SQL Studio" }),
     );
 
     expect(window.location.pathname).toBe("/en/projects/sql-studio");
