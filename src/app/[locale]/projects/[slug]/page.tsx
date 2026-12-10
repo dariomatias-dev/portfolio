@@ -17,6 +17,7 @@ import {
   projectNodes,
   websiteNode,
 } from "@/lib/structured-data";
+import { clip } from "@/lib/utils";
 
 export const dynamicParams = false;
 
@@ -44,7 +45,7 @@ export async function generateMetadata({
   };
   const links = alternates(href, locale);
   const title = `${project.name} | ${profile.name}`;
-  const description = `${project.kind}. ${project.summary}`;
+  const description = clip(`${project.kind}. ${project.summary}`);
   return {
     title: project.name,
     description,
