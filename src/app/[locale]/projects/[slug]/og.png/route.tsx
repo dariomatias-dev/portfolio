@@ -4,44 +4,33 @@ import { getTranslations } from "next-intl/server";
 
 import { getContent } from "@/content";
 import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
 import { routing } from "@/i18n/routing";
+import { shareImageSize } from "@/lib/share-image";
 
-const size = { width: 1200, height: 630 };
 const sparkle =
   "M50 0 C53 30 70 47 100 50 C70 53 53 70 50 100 C47 70 30 53 0 50 C30 47 47 30 50 0 Z";
 
-type Params = { locale: string; slug: string };
+export const dynamic = "force-static";
+export const dynamicParams = false;
 
-async function projectOf(params: Params | Promise<Params>) {
-  const { locale: requested, slug } = await params;
-  const locale = hasLocale(routing.locales, requested)
-    ? requested
-    : routing.defaultLocale;
-  const { projects } = getContent(locale);
-  const project = projects.find((p) => p.slug === slug) ?? projects[0]!;
-  return { locale, project, index: projects.indexOf(project) + 1 };
-}
-
-export async function generateImageMetadata({
-  params,
-}: {
-  params: Params | Promise<Params>;
-}) {
-  const { locale, project } = await projectOf(params);
-  const t = await getTranslations({ locale, namespace: "og" });
-  return [
-    {
-      id: "default",
-      alt: t("projectAlt", { project: project.name, name: profile.name }),
-      size,
-      contentType: "image/png",
-    },
-  ];
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) =>
+    projects.map(({ slug }) => ({ locale, slug })),
+  );
 }
 
 /** Share card for a project, in the page's language. */
-export default async function Image({ params }: { params: Promise<Params> }) {
-  const { locale, project: p, index } = await projectOf(params);
+export async function GET(
+  _: Request,
+  { params }: RouteContext<"/[locale]/projects/[slug]/og.png">,
+) {
+  const { locale, slug } = await params;
+  if (!hasLocale(routing.locales, locale))
+    return new Response(null, { status: 404 });
+  const index = projects.findIndex((project) => project.slug === slug);
+  const p = getContent(locale).projects[index];
+  if (!p) return new Response(null, { status: 404 });
   const t = await getTranslations({ locale, namespace: "content" });
   const nameSize = p.name.length > 14 ? 104 : 132;
   const summary =
@@ -87,7 +76,7 @@ export default async function Image({ params }: { params: Promise<Params> }) {
           display: "flex",
         }}
       >
-        {String(index).padStart(2, "0")}
+        {String(index + 1).padStart(2, "0")}
       </div>
       <svg
         width="140"
@@ -206,6 +195,6 @@ export default async function Image({ params }: { params: Promise<Params> }) {
         </div>
       </div>
     </div>,
-    size,
+    shareImageSize,
   );
 }

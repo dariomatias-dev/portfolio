@@ -5,43 +5,23 @@ import { getTranslations } from "next-intl/server";
 import { getContent } from "@/content";
 import { profile } from "@/content/profile";
 import { routing } from "@/i18n/routing";
+import { shareImageSize } from "@/lib/share-image";
 
-const size = { width: 1200, height: 630 };
+export const dynamic = "force-static";
+export const dynamicParams = false;
 
-type Params = { locale: string };
-
-async function localeOf(params: Params | Promise<Params>) {
-  const { locale } = await params;
-  return hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
-}
-
-export async function generateImageMetadata({
-  params,
-}: {
-  params: Params | Promise<Params>;
-}) {
-  const locale = await localeOf(params);
-  const t = await getTranslations({ locale, namespace: "og" });
-  return [
-    {
-      id: "default",
-      alt: t("alt", {
-        name: profile.name,
-        role: getContent(locale).profile.role,
-      }),
-      size,
-      contentType: "image/png",
-    },
-  ];
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
 }
 
 /** Share card for the home page, in the page's language. */
-export default async function OpengraphImage({
-  params,
-}: {
-  params: Promise<Params>;
-}) {
-  const locale = await localeOf(params);
+export async function GET(
+  _: Request,
+  { params }: RouteContext<"/[locale]/og.png">,
+) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale))
+    return new Response(null, { status: 404 });
   const t = await getTranslations({ locale, namespace: "og" });
   const { role } = getContent(locale).profile;
   const [first, last] = profile.name.split(" ");
@@ -114,6 +94,6 @@ export default async function OpengraphImage({
         </span>
       </div>
     </div>,
-    size,
+    shareImageSize,
   );
 }

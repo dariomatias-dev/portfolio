@@ -13,6 +13,7 @@ import { getContent, serializeContent } from "@/content";
 import { profile } from "@/content/profile";
 import { alternates, languageTags, openGraphLocales } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
+import { shareImage } from "@/lib/share-image";
 
 import "./globals.css";
 
@@ -52,6 +53,7 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) return {};
 
   const t = await getTranslations({ locale, namespace: "metadata" });
+  const og = await getTranslations({ locale, namespace: "og" });
   const { profile: localized } = getContent(locale);
   const title = `${profile.name} | ${localized.role}`;
   const description = t("description");
@@ -75,6 +77,10 @@ export async function generateMetadata({
       siteName: profile.name,
       title,
       description,
+      images: shareImage(
+        `/${locale}`,
+        og("alt", { name: profile.name, role: localized.role }),
+      ),
     },
     twitter: { card: "summary_large_image", title, description },
   };

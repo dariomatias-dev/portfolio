@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Home } from "@/components/home";
 import { JsonLd } from "@/components/json-ld";
@@ -17,6 +17,8 @@ import {
   projectNodes,
   websiteNode,
 } from "@/lib/structured-data";
+
+import { shareImage } from "@/lib/share-image";
 import { clip } from "@/lib/utils";
 
 export const dynamicParams = false;
@@ -39,6 +41,7 @@ export async function generateMetadata({
   const project = find(locale, slug);
   if (!project || !hasLocale(routing.locales, locale)) return {};
 
+  const t = await getTranslations({ locale, namespace: "og" });
   const href = {
     pathname: "/projects/[slug]" as const,
     params: { slug: project.slug },
@@ -57,6 +60,10 @@ export async function generateMetadata({
       siteName: profile.name,
       title,
       description,
+      images: shareImage(
+        `/${locale}/projects/${project.slug}`,
+        t("projectAlt", { project: project.name, name: profile.name }),
+      ),
     },
     twitter: { card: "summary_large_image", title, description },
   };
