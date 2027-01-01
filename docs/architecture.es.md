@@ -15,7 +15,7 @@ Un sitio Next.js App Router con una página por idioma. Los proyectos se abren e
 │   │   │   ├── page.tsx             # la página principal
 │   │   │   ├── projects/[slug]/     # un proyecto: la principal con el panel de detalles abierto
 │   │   │   ├── resume.pdf/route.ts  # el currículum, renderizado en la build
-│   │   │   ├── opengraph-image.tsx  # imagen para compartir por idioma (los proyectos tienen la suya)
+│   │   │   ├── og.png/route.tsx    # imagen para compartir por idioma (los proyectos tienen la suya)
 │   │   │   ├── not-found.tsx        # 404 traducido
 │   │   │   ├── [...rest]/           # envía rutas desconocidas al 404 traducido
 │   │   │   └── globals.css          # tokens, utilidades, reglas de impresión
@@ -102,6 +102,7 @@ La principal evita `<Suspense>`: el contenido en streaming llega en un contenedo
 
 - **Currículum.** [`src/app/[locale]/resume.pdf/route.ts`](../src/app/[locale]/resume.pdf/route.ts) renderiza un PDF por idioma en la build con `@react-pdf/renderer`, a partir de [`src/lib/resume`](../src/lib/resume) y [`src/content/resume`](../src/content/resume).
 - **Metadatos.** Los enlaces canónicos, `hreflang` y `x-default` vienen de [`src/i18n/metadata.ts`](../src/i18n/metadata.ts); el sitemap lista todos los idiomas. Los datos estructurados ([`src/lib/structured-data.ts`](../src/lib/structured-data.ts)) son un `@graph` por página enlazado por `@id`, con `<` escapado.
+- **Decisión: las imágenes para compartir son route handlers `og.png`, no archivos `opengraph-image`.** Next.js no genera esos archivos en la build cuando usan `generateImageMetadata` bajo segmentos dinámicos, así que cada petición volvería a dibujar la imagen.
 - **Direcciones antiguas.** [`src/lib/legacy.ts`](../src/lib/legacy.ts) redirige `/cv.pdf` al currículum en el idioma del lector (307, porque depende de la solicitud) y reescribe las anclas antiguas de sección al cargar.
 
 ## Versiones fijadas

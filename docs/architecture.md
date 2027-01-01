@@ -15,7 +15,7 @@ A Next.js App Router site with one page per language. Projects open in a details
 │   │   │   ├── page.tsx             # the home page
 │   │   │   ├── projects/[slug]/     # a project: the home with its details sheet open
 │   │   │   ├── resume.pdf/route.ts  # the résumé, rendered at build time
-│   │   │   ├── opengraph-image.tsx  # share image per language (projects have their own)
+│   │   │   ├── og.png/route.tsx    # share image per language (projects have their own)
 │   │   │   ├── not-found.tsx        # localized 404
 │   │   │   ├── [...rest]/           # sends unknown paths to the localized 404
 │   │   │   └── globals.css          # tokens, utilities, print rules
@@ -102,6 +102,7 @@ The home page avoids `<Suspense>`: streamed content arrives in a hidden containe
 
 - **Résumé.** [`src/app/[locale]/resume.pdf/route.ts`](../src/app/[locale]/resume.pdf/route.ts) renders a PDF per language at build time with `@react-pdf/renderer`, from [`src/lib/resume`](../src/lib/resume) and [`src/content/resume`](../src/content/resume).
 - **Metadata.** Canonical, `hreflang` and `x-default` links come from [`src/i18n/metadata.ts`](../src/i18n/metadata.ts); the sitemap lists every language. Structured data ([`src/lib/structured-data.ts`](../src/lib/structured-data.ts)) is one `@graph` per page linked by `@id`, with `<` escaped.
+- **Decision: share images are `og.png` route handlers, not `opengraph-image` files.** Next.js does not render those files at build time when they use `generateImageMetadata` under dynamic segments, so every request would draw the image again.
 - **Old addresses.** [`src/lib/legacy.ts`](../src/lib/legacy.ts) redirects `/cv.pdf` to the résumé in the reader's language (307, since it depends on the request) and rewrites the old section anchors on load.
 
 ## Pinned versions
