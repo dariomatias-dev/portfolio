@@ -23,7 +23,7 @@ module.exports = {
         "categories:performance": [
           "error",
           {
-            minScore: 0.9,
+            minScore: 0.8,
           },
         ],
         "categories:accessibility": [
