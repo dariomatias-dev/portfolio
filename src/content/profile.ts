@@ -4,7 +4,7 @@ export const profile = {
   fullName: "Dário Matias Sales",
   email: "dariomatias.dev@gmail.com",
   timezone: "America/Fortaleza",
-  site: "https://dariomatias-dev.com",
+  site: "https://dariomatias.dev",
   github: "https://github.com/dariomatias-dev",
   linkedin: "https://www.linkedin.com/in/dariomatias-dev/",
   pubdev: "https://pub.dev/publishers/dariomatias-dev.com/packages",

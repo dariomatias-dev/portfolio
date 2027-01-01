@@ -18,7 +18,7 @@ Problemas que não se aplicam: roubo de conta, vazamento de dados ou qualquer co
 
 ## Versões suportadas
 
-Só o que está na `main` e publicado em [dariomatias-dev.com](https://dariomatias-dev.com). Não há versões antigas mantidas.
+Só o que está na `main` e publicado em [dariomatias.dev](https://dariomatias.dev). Não há versões antigas mantidas.
 
 ## Como reportar uma vulnerabilidade
 

@@ -24,7 +24,7 @@
   <a href="#sobre-el-proyecto"><strong>Explora la documentación »</strong></a>
   <br>
   <br>
-  <a href="https://dariomatias-dev.com">Ver el sitio</a> ·
+  <a href="https://dariomatias.dev">Ver el sitio</a> ·
   <a href="https://github.com/dariomatias-dev/portfolio/issues">Reportar un error</a>
 </p>
 
@@ -148,7 +148,7 @@ Las pruebas end-to-end y Lighthouse necesitan `pnpm build` antes y `pnpm test:e2
 
 ## Despliegue
 
-El sitio corre en Vercel y publica `main` en producción; cada pull request recibe un preview.
+[dariomatias.dev](https://dariomatias.dev) corre en Vercel y publica `main` en producción; cada pull request recibe un preview.
 
 Las versiones se etiquetan a mano como `vX.Y.Z`, siguiendo SemVer.
 
@@ -175,7 +175,7 @@ Distribuido bajo la licencia MIT. Consulta [LICENSE](LICENSE) para más detalles
 
 Desarrollado por **Dário Matias**:
 
-- **Portafolio**: [dariomatias-dev.com](https://dariomatias-dev.com)
+- **Portafolio**: [dariomatias.dev](https://dariomatias.dev)
 - **GitHub**: [dariomatias-dev](https://github.com/dariomatias-dev)
 - **Correo**: [dariomatias.dev@gmail.com](mailto:dariomatias.dev@gmail.com)
 - **Instagram**: [@dariomatias_dev](https://instagram.com/dariomatias_dev)

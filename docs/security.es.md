@@ -18,7 +18,7 @@ Problemas que no aplican: robo de cuentas, filtraciones de datos o cualquier cos
 
 ## Versiones soportadas
 
-Solo lo que está en `main` y publicado en [dariomatias-dev.com](https://dariomatias-dev.com). No hay versiones antiguas mantenidas.
+Solo lo que está en `main` y publicado en [dariomatias.dev](https://dariomatias.dev). No hay versiones antiguas mantenidas.
 
 ## Cómo reportar una vulnerabilidad
 

@@ -8,7 +8,7 @@ import {
 } from "./metadata";
 import { locales } from "./locales";
 
-const site = "https://dariomatias-dev.com";
+const site = "https://dariomatias.dev";
 
 describe("localizedUrl", () => {
   it("prefixes the home page with the locale", () => {

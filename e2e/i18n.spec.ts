@@ -6,7 +6,7 @@ const locales = [
   { locale: "es", lang: "es", role: "Desarrollador Full Cycle" },
 ] as const;
 
-const site = "https://dariomatias-dev.com";
+const site = "https://dariomatias.dev";
 
 test.describe("locale detection", () => {
   for (const { browserLocale, expected } of [
@@ -61,6 +61,23 @@ for (const { locale, lang, role } of locales) {
           page.locator(`link[rel="alternate"][hreflang="${hreflang}"]`),
         ).toHaveAttribute("href", `${site}${path}`);
       }
+    });
+
+    test("serves its share image", async ({ page, request }) => {
+      await page.goto(`/${locale}`);
+
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        "content",
+        `${site}/${locale}/og.png`,
+      );
+      await expect(
+        page.locator('meta[property="og:image:alt"]'),
+      ).toHaveAttribute("content", `Dário Matias, ${role}`);
+
+      const response = await request.get(`/${locale}/og.png`);
+
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toBe("image/png");
     });
 
     test("has no detectable accessibility violations", async ({

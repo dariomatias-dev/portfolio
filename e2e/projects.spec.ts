@@ -1,6 +1,6 @@
 import { expect, test } from "./fixtures";
 
-const site = "https://dariomatias-dev.com";
+const site = "https://dariomatias.dev";
 
 test.describe("projects", () => {
   test("opens a project's details in place and closes back", async ({

@@ -18,7 +18,7 @@ Issues that do not apply: account takeover, data breaches or anything that needs
 
 ## Supported versions
 
-Only what is on `main` and deployed at [dariomatias-dev.com](https://dariomatias-dev.com). There are no maintained older versions.
+Only what is on `main` and deployed at [dariomatias.dev](https://dariomatias.dev). There are no maintained older versions.
 
 ## Reporting a vulnerability
 
