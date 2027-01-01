@@ -30,17 +30,17 @@ test.describe("projects", () => {
   });
 
   test("closes with the browser's Back button", async ({ page }) => {
-    await page.goto("/pt");
+    await page.goto("/pt-BR");
     await page
       .getByRole("article", { name: "SQL Studio" })
       .getByRole("button", { name: "Ver detalhes SQL Studio" })
       .click();
-    await expect(page).toHaveURL(/\/pt\/projetos\/sql-studio$/);
+    await expect(page).toHaveURL(/\/pt-BR\/projetos\/sql-studio$/);
 
     await page.goBack();
 
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(page).toHaveURL(/\/pt$/);
+    await expect(page).toHaveURL(/\/pt-BR$/);
   });
 
   test("filters and expands the archive", async ({ page }) => {
@@ -78,14 +78,14 @@ test.describe("project route", () => {
   test("renders the sheet open, in its language, with its own metadata", async ({
     page,
   }) => {
-    const response = await page.goto("/pt/projetos/elevasign");
+    const response = await page.goto("/pt-BR/projetos/elevasign");
 
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("dialog", { name: "ElevaSign" })).toBeVisible();
     await expect(page).toHaveTitle("ElevaSign | Dário Matias");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      `${site}/pt/projetos/elevasign`,
+      `${site}/pt-BR/projetos/elevasign`,
     );
     for (const [hreflang, path] of [
       ["en", "/en/projects/elevasign"],
@@ -174,7 +174,7 @@ test("the sitemap lists every project route in every locale", async ({
 
   for (const path of [
     "/en/projects/elevasign",
-    "/pt/projetos/elevasign",
+    "/pt-BR/projetos/elevasign",
     "/es/proyectos/elevasign",
   ])
     expect(xml).toContain(`<loc>${site}${path}</loc>`);

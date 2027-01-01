@@ -2,7 +2,7 @@ import { expect, test } from "./fixtures";
 
 const locales = [
   { locale: "en", lang: "en", role: "Full Cycle Developer" },
-  { locale: "pt", lang: "pt-BR", role: "Desenvolvedor Full Cycle" },
+  { locale: "pt-BR", lang: "pt-BR", role: "Desenvolvedor Full Cycle" },
   { locale: "es", lang: "es", role: "Desarrollador Full Cycle" },
 ] as const;
 
@@ -10,7 +10,7 @@ const site = "https://dariomatias.dev";
 
 test.describe("locale detection", () => {
   for (const { browserLocale, expected } of [
-    { browserLocale: "pt-BR", expected: "/pt" },
+    { browserLocale: "pt-BR", expected: "/pt-BR" },
     { browserLocale: "es-ES", expected: "/es" },
     { browserLocale: "en-US", expected: "/en" },
     { browserLocale: "fr-FR", expected: "/en" },
@@ -53,7 +53,7 @@ for (const { locale, lang, role } of locales) {
       );
       for (const [hreflang, path] of [
         ["en", "/en"],
-        ["pt-BR", "/pt"],
+        ["pt-BR", "/pt-BR"],
         ["es", "/es"],
         ["x-default", "/en"],
       ]) {
@@ -95,7 +95,7 @@ for (const { locale, lang, role } of locales) {
 
 test.describe("not found", () => {
   test("shows the localized page for unknown paths", async ({ page }) => {
-    const response = await page.goto("/pt/caminho-inexistente");
+    const response = await page.goto("/pt-BR/caminho-inexistente");
 
     expect(response?.status()).toBe(404);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
@@ -127,7 +127,7 @@ test.describe("sitemap", () => {
   test("lists every locale with its alternates", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
 
-    for (const path of ["/en", "/pt", "/es"])
+    for (const path of ["/en", "/pt-BR", "/es"])
       expect(xml).toContain(`<loc>${site}${path}</loc>`);
     expect(xml).toContain(`hreflang="pt-BR"`);
     expect(xml).toContain(`hreflang="x-default"`);

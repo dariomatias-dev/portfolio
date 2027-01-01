@@ -2,7 +2,7 @@ import { expect, test } from "./fixtures";
 
 test.describe("journey", () => {
   test("tells the experience, education and milestones", async ({ page }) => {
-    await page.goto("/pt#journey");
+    await page.goto("/pt-BR#journey");
     const section = page.locator("section#journey");
 
     await expect(

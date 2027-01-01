@@ -22,7 +22,7 @@ afterEach(() => {
 
 const images = ["/a.webp", "/b.webp", "/c.webp"];
 
-function renderLightbox(locale: "en" | "pt" = "en", phones = false) {
+function renderLightbox(locale: "en" | "pt-BR" = "en", phones = false) {
   const onIndex = vi.fn();
   const onClose = vi.fn();
   renderWithIntl(
@@ -61,7 +61,7 @@ describe("ProjectLightbox", () => {
 
   it("labels the library's controls in the reader's language", () => {
     motionPrefs.reduce = true;
-    renderLightbox("pt", true);
+    renderLightbox("pt-BR", true);
 
     expect(
       screen.getByRole("dialog", { name: "Captura em tela cheia" }),

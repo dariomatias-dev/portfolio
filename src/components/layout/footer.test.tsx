@@ -42,20 +42,20 @@ describe("Footer", () => {
   });
 
   it("lists the featured and live projects on their localized routes", () => {
-    renderWithIntl(<Footer />, { locale: "pt" });
+    renderWithIntl(<Footer />, { locale: "pt-BR" });
 
     const column = screen
       .getAllByText("Projetos")
       .map((el) => el.nextElementSibling)
       .find((el) => el?.tagName === "UL") as HTMLElement;
-    const expected = getContent("pt")
+    const expected = getContent("pt-BR")
       .projects.filter((p) => p.featured || p.live)
       .slice(0, 6);
     expect(
       within(column)
         .getAllByRole("link")
         .map((l) => l.getAttribute("href")),
-    ).toEqual(expected.map((p) => `/pt/projetos/${p.slug}`));
+    ).toEqual(expected.map((p) => `/pt-BR/projetos/${p.slug}`));
   });
 
   it("offers the email with a localized subject", () => {
@@ -71,7 +71,7 @@ describe("Footer", () => {
   });
 
   it("links back to the top", () => {
-    renderWithIntl(<Footer />, { locale: "pt" });
+    renderWithIntl(<Footer />, { locale: "pt-BR" });
 
     expect(
       screen.getByRole("link", { name: "Voltar ao topo" }),
@@ -90,7 +90,7 @@ describe("Footer", () => {
       >
         <Footer />
       </LiveDataProvider>,
-      { locale: "pt" },
+      { locale: "pt-BR" },
     );
 
     const link = screen.getByRole("link", {

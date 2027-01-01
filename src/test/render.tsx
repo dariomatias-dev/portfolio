@@ -7,9 +7,9 @@ import { getContent, serializeContent } from "@/content";
 import type { Locale } from "@/i18n/locales";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
-import pt from "@/messages/pt.json";
+import pt from "@/messages/pt-BR.json";
 
-export const messages = { en, pt, es } as const;
+export const messages = { en, "pt-BR": pt, es } as const;
 
 /** Renders inside next-intl with the real messages of a locale (English by default). */
 export function renderWithIntl(

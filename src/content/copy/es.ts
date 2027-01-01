@@ -1,6 +1,6 @@
 import type { ContentCopy } from "../types";
 
-/** Spanish content, translated from Portuguese. */
+/** Spanish content, translated from Brazilian Portuguese. */
 export const es = {
   profile: {
     role: "Desarrollador Full Cycle",

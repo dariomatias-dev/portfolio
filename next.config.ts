@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-import { legacyRedirects } from "./src/lib/legacy";
+import { legacyRedirects, localeRedirects } from "./src/lib/legacy";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 960, 1440],
     imageSizes: [160, 320],
   },
-  redirects: async () => legacyRedirects(),
+  redirects: async () => [...localeRedirects(), ...legacyRedirects()],
 };
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");

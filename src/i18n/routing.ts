@@ -10,7 +10,7 @@ export const routing = defineRouting({
     "/": "/",
     "/projects/[slug]": {
       en: "/projects/[slug]",
-      pt: "/projetos/[slug]",
+      "pt-BR": "/projetos/[slug]",
       es: "/proyectos/[slug]",
     },
   },

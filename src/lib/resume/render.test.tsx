@@ -36,7 +36,7 @@ describe("resumeResponse", () => {
   it("explains in the reader's language when rendering fails", async () => {
     failing.next = true;
 
-    const response = await resumeResponse("pt", live);
+    const response = await resumeResponse("pt-BR", live);
 
     expect(response.status).toBe(503);
     expect(await response.text()).toBe(

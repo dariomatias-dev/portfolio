@@ -82,7 +82,7 @@ describe("Hero", () => {
   });
 
   it("says it with curiosity in blueprint mode", () => {
-    renderWithIntl(<Hero />, { locale: "pt" });
+    renderWithIntl(<Hero />, { locale: "pt-BR" });
 
     act(() => toggleKonami());
 

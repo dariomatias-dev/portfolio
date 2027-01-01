@@ -2,7 +2,12 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { sectionIds } from "@/content/navigation";
 
-import { legacyAnchors, legacyRedirects, upgradeLegacyHash } from "./legacy";
+import {
+  legacyAnchors,
+  legacyRedirects,
+  localeRedirects,
+  upgradeLegacyHash,
+} from "./legacy";
 import { resumePath } from "./resume/path";
 
 afterEach(() => history.replaceState(null, "", "/"));
@@ -42,24 +47,40 @@ describe("legacyRedirects", () => {
     expect(rules.every((r) => r.source === "/cv.pdf" && !r.permanent)).toBe(
       true,
     );
-    expect(rules.map((r) => r.destination)).toEqual([
-      "/:locale/resume.pdf",
-      "/:locale/resume.pdf",
-      resumePath("en"),
+    expect(rules.map((r) => [r.has?.[0]?.type, r.destination])).toEqual([
+      ["cookie", resumePath("pt-BR")],
+      ["cookie", resumePath("es")],
+      ["header", resumePath("pt-BR")],
+      ["header", resumePath("es")],
+      [undefined, resumePath("en")],
     ]);
-    expect(resumePath("pt")).toBe(
-      "/:locale/resume.pdf".replace(":locale", "pt"),
-    );
-    expect(rules[0]!.has?.[0]).toMatchObject({ type: "cookie" });
-    expect(rules[1]!.missing?.[0]).toMatchObject({ type: "cookie" });
+    expect(rules[2]!.missing?.[0]).toMatchObject({ type: "cookie" });
   });
 
-  it("matches only the languages other than English", () => {
-    const header = legacyRedirects()[1]!.has![0]!;
-    const re = new RegExp(`^${header.value!}$`);
+  it.each([
+    ["cookie", "pt", "pt-BR"],
+    ["cookie", "pt-BR", "pt-BR"],
+    ["cookie", "es", "es"],
+    ["cookie", "en", undefined],
+    ["header", "pt-BR,pt;q=0.9,en;q=0.8", "pt-BR"],
+    ["header", "pt;q=0.9", "pt-BR"],
+    ["header", "es-419,es;q=0.9", "es"],
+    ["header", "es", "es"],
+    ["header", "en-US,en;q=0.9,pt;q=0.8", undefined],
+  ] as const)("matches a %s of %s with %s", (type, value, locale) => {
+    const rule = legacyRedirects().find((r) => {
+      const has = r.has?.[0];
+      return has?.type === type && new RegExp(`^${has.value}$`).test(value);
+    });
 
-    expect(re.exec("pt-BR,pt;q=0.9,en;q=0.8")?.groups?.locale).toBe("pt");
-    expect(re.exec("es")?.groups?.locale).toBe("es");
-    expect(re.test("en-US,en;q=0.9,pt;q=0.8")).toBe(false);
+    expect(rule?.destination).toBe(locale && resumePath(locale));
+  });
+});
+
+describe("localeRedirects", () => {
+  it("moves the former Portuguese addresses for good", () => {
+    expect(localeRedirects()).toEqual([
+      { source: "/pt/:path*", destination: "/pt-BR/:path*", permanent: true },
+    ]);
   });
 });

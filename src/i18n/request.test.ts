@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import en from "@/messages/en.json";
-import pt from "@/messages/pt.json";
+import pt from "@/messages/pt-BR.json";
 
 vi.mock("next-intl/server", () => ({
   getRequestConfig: <T>(factory: T) => factory,
@@ -23,8 +23,8 @@ const resolve = (requested: string | undefined) =>
 
 describe("request config", () => {
   it("loads the messages of a supported locale", async () => {
-    await expect(resolve("pt")).resolves.toEqual({
-      locale: "pt",
+    await expect(resolve("pt-BR")).resolves.toEqual({
+      locale: "pt-BR",
       messages: pt,
     });
   });

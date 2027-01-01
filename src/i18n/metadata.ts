@@ -9,13 +9,13 @@ type Href = Parameters<typeof getPathname>[0]["href"];
 /** BCP 47 tags for `<html lang>`, hreflang and Open Graph. */
 export const languageTags = {
   en: "en",
-  pt: "pt-BR",
+  "pt-BR": "pt-BR",
   es: "es",
 } as const satisfies Record<Locale, string>;
 
 export const openGraphLocales = {
   en: "en_US",
-  pt: "pt_BR",
+  "pt-BR": "pt_BR",
   es: "es_ES",
 } as const satisfies Record<Locale, string>;
 

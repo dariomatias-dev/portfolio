@@ -6,7 +6,7 @@ import { Backdrop } from "./backdrop";
 
 describe("Backdrop", () => {
   it("is decorative and hidden from assistive technology", () => {
-    const { container } = renderWithIntl(<Backdrop />, { locale: "pt" });
+    const { container } = renderWithIntl(<Backdrop />, { locale: "pt-BR" });
 
     const root = container.firstElementChild!;
     expect(root).toHaveAttribute("aria-hidden", "true");

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { locales } from "@/i18n/locales";
-import messages from "@/messages/pt.json";
+import messages from "@/messages/pt-BR.json";
 
 import { layers } from "./about";
 import { getContent, stackIcon } from "./index";
@@ -145,16 +145,16 @@ describe("content labels in messages", () => {
 });
 
 describe("translated copy", () => {
-  const pt = getContent("pt");
+  const pt = getContent("pt-BR");
 
-  it.each(locales.filter((l) => l !== "pt"))(
+  it.each(locales.filter((l) => l !== "pt-BR"))(
     "%s translates the profile role",
     (locale) => {
       expect(getContent(locale).profile.role).not.toBe(pt.profile.role);
     },
   );
 
-  it.each(locales)("%s keeps the same list lengths as pt", (locale) => {
+  it.each(locales)("%s keeps the same list lengths as pt-BR", (locale) => {
     const content = getContent(locale);
     const shape = (c: typeof pt) => ({
       cycleProof: c.cycle.map((p) => p.proof.length),
@@ -176,7 +176,7 @@ describe("translated copy", () => {
   });
 
   it.each(locales)(
-    "%s keeps the bold markers of pt in the timeline",
+    "%s keeps the bold markers of pt-BR in the timeline",
     (locale) => {
       const bold = (c: typeof pt) =>
         c.timeline.map((m) => m.text.map((p) => p.split("**").length));

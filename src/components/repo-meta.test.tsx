@@ -9,7 +9,7 @@ import { RepoMeta } from "./repo-meta";
 const repo = "https://github.com/dariomatias-dev/Go-PKG";
 
 function renderMeta(
-  locale: "en" | "pt" = "en",
+  locale: "en" | "pt-BR" = "en",
   url: string | undefined = repo,
 ) {
   return renderWithIntl(
@@ -37,7 +37,7 @@ describe("RepoMeta", () => {
   });
 
   it("speaks the reader's language", () => {
-    renderMeta("pt");
+    renderMeta("pt-BR");
 
     expect(
       screen.getByText(/atualizado em 28 de set\.? de 2026/),

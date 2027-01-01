@@ -60,7 +60,7 @@ Como quien visita puede hablar español, inglés o portugués, todo el contenido
 
 ## Funcionalidades
 
-- Disponible en inglés, portugués y español, con direcciones traducidas, como `/en/projects/<slug>`, `/pt/projetos/<slug>` y `/es/proyectos/<slug>`.
+- Disponible en inglés, portugués y español, con direcciones traducidas, como `/en/projects/<slug>`, `/pt-BR/projetos/<slug>` y `/es/proyectos/<slug>`.
 - Currículum en PDF en cada idioma, en `/<locale>/resume.pdf`.
 - Accesible con teclado y lectores de pantalla, comprobado con axe en cada cambio.
 - Cifras de código abierto obtenidas de GitHub y pub.dev. Si alguno no responde, el sitio sigue mostrándolo todo.

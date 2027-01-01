@@ -13,7 +13,7 @@ beforeEach(() => {
   writeText.mockReset().mockResolvedValue();
 });
 
-function setup(locale?: "en" | "pt") {
+function setup(locale?: "en" | "pt-BR") {
   const user = userEvent.setup();
   Object.defineProperty(navigator, "clipboard", {
     value: { writeText },
@@ -42,7 +42,7 @@ describe("CopyEmail", () => {
 
   it("stays in the copy state when the clipboard is blocked", async () => {
     writeText.mockRejectedValue(new Error("blocked"));
-    const user = setup("pt");
+    const user = setup("pt-BR");
 
     await act(async () => {
       await user.click(

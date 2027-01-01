@@ -219,12 +219,12 @@ describe("ProjectSheet", () => {
       configurable: true,
       value: { writeText },
     });
-    renderSheet("elevasign", { locale: "pt" });
+    renderSheet("elevasign", { locale: "pt-BR" });
 
     await userEvent.click(screen.getByRole("button", { name: "Copiar link" }));
 
     expect(writeText).toHaveBeenCalledWith(
-      `${window.location.origin}/pt/projetos/elevasign`,
+      `${window.location.origin}/pt-BR/projetos/elevasign`,
     );
     expect(screen.getByText("Link copiado")).toBeInTheDocument();
   });

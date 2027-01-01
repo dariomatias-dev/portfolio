@@ -89,7 +89,7 @@ describe("Eyebrow", () => {
   });
 
   it("speaks the reader's language", () => {
-    renderWithIntl(<Eyebrow section="cycle" />, { locale: "pt" });
+    renderWithIntl(<Eyebrow section="cycle" />, { locale: "pt-BR" });
 
     expect(screen.getByText("Seção 2 de 6: Como trabalho")).toBeInTheDocument();
   });

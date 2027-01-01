@@ -38,16 +38,16 @@ afterEach(() => {
 describe("projectPath", () => {
   it("uses the route of each locale", () => {
     expect(projectPath("elevasign", "en")).toBe("/en/projects/elevasign");
-    expect(projectPath("elevasign", "pt")).toBe("/pt/projetos/elevasign");
+    expect(projectPath("elevasign", "pt-BR")).toBe("/pt-BR/projetos/elevasign");
     expect(projectPath("elevasign", "es")).toBe("/es/proyectos/elevasign");
   });
 });
 
 describe("readProject", () => {
   it("reads a known slug from this locale's route", () => {
-    history.replaceState(null, "", "/pt/projetos/sql-studio");
+    history.replaceState(null, "", "/pt-BR/projetos/sql-studio");
 
-    expect(readProject("pt")).toBe("sql-studio");
+    expect(readProject("pt-BR")).toBe("sql-studio");
     expect(readProject("en")).toBeNull();
   });
 
@@ -115,24 +115,24 @@ describe("ProjectLink", () => {
       <ProjectLink slug="elevasign" className="link">
         ElevaSign
       </ProjectLink>,
-      { wrapper: wrapper("pt") },
+      { wrapper: wrapper("pt-BR") },
     );
     return screen.getByRole("link", { name: "ElevaSign" });
   }
 
   it("links to the localized route and opens the sheet in place", async () => {
-    history.replaceState(null, "", "/pt");
+    history.replaceState(null, "", "/pt-BR");
     const link = renderLink();
-    expect(link).toHaveAttribute("href", "/pt/projetos/elevasign");
+    expect(link).toHaveAttribute("href", "/pt-BR/projetos/elevasign");
     expect(link).toHaveClass("link");
 
     await userEvent.click(link);
 
-    expect(window.location.pathname).toBe("/pt/projetos/elevasign");
+    expect(window.location.pathname).toBe("/pt-BR/projetos/elevasign");
   });
 
   it("leaves modified clicks to the browser", () => {
-    history.replaceState(null, "", "/pt");
+    history.replaceState(null, "", "/pt-BR");
     const link = renderLink();
     const click = new MouseEvent("click", {
       bubbles: true,
@@ -142,6 +142,6 @@ describe("ProjectLink", () => {
 
     link.dispatchEvent(click);
 
-    expect(window.location.pathname).toBe("/pt");
+    expect(window.location.pathname).toBe("/pt-BR");
   });
 });

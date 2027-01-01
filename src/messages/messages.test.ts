@@ -4,9 +4,9 @@ import { locales } from "@/i18n/locales";
 
 import en from "./en.json";
 import es from "./es.json";
-import pt from "./pt.json";
+import pt from "./pt-BR.json";
 
-const messages = { en, pt, es };
+const messages = { en, "pt-BR": pt, es };
 
 type Tree = { [key: string]: Tree | string | string[] };
 
@@ -46,15 +46,15 @@ describe("messages", () => {
     expect(Object.keys(messages).sort()).toEqual([...locales].sort());
   });
 
-  it.each(locales.filter((l) => l !== "pt"))(
-    "%s has the same keys as pt",
+  it.each(locales.filter((l) => l !== "pt-BR"))(
+    "%s has the same keys as pt-BR",
     (locale) => {
       expect(keys(messages[locale]).sort()).toEqual(keys(pt).sort());
     },
   );
 
-  it.each(locales.filter((l) => l !== "pt"))(
-    "%s keeps the placeholders of pt",
+  it.each(locales.filter((l) => l !== "pt-BR"))(
+    "%s keeps the placeholders of pt-BR",
     (locale) => {
       expect(placeholders(messages[locale])).toEqual(placeholders(pt));
     },

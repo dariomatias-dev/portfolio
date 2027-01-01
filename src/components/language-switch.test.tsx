@@ -22,7 +22,7 @@ describe("LanguageSwitch", () => {
 
     expect(links.map((l) => l.getAttribute("href"))).toEqual([
       "/en",
-      "/pt",
+      "/pt-BR",
       "/es",
     ]);
     expect(links.map((l) => l.getAttribute("hreflang"))).toEqual([
@@ -33,12 +33,11 @@ describe("LanguageSwitch", () => {
   });
 
   it("marks the current locale", () => {
-    renderWithIntl(<LanguageSwitch size="md" />, { locale: "pt" });
+    renderWithIntl(<LanguageSwitch size="md" />, { locale: "pt-BR" });
 
-    expect(screen.getByRole("link", { name: "Português" })).toHaveAttribute(
-      "aria-current",
-      "true",
-    );
+    expect(
+      screen.getByRole("link", { name: "Português (Brasil)" }),
+    ).toHaveAttribute("aria-current", "true");
     expect(screen.getByRole("link", { name: "English" })).not.toHaveAttribute(
       "aria-current",
     );

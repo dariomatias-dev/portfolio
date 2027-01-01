@@ -86,7 +86,7 @@ describe("Stack", () => {
   });
 
   it("selects a technology from the grid", async () => {
-    renderWithIntl(<Stack />, { locale: "pt" });
+    renderWithIntl(<Stack />, { locale: "pt-BR" });
     const react = within(document.getElementById("tech-grid")!).getByRole(
       "button",
       { name: "React" },
@@ -103,7 +103,7 @@ describe("Stack", () => {
   });
 
   it("glides to the details when they sit below the grid", async () => {
-    renderWithIntl(<Stack />, { locale: "pt" });
+    renderWithIntl(<Stack />, { locale: "pt-BR" });
     const detail = document.getElementById("tech-detail")!;
     vi.spyOn(detail, "getBoundingClientRect").mockReturnValue({
       top: 900,
@@ -121,7 +121,7 @@ describe("Stack", () => {
   });
 
   it("glides to the details when Enter picks the first match", async () => {
-    renderWithIntl(<Stack />, { locale: "pt" });
+    renderWithIntl(<Stack />, { locale: "pt-BR" });
     const detail = document.getElementById("tech-detail")!;
     vi.spyOn(detail, "getBoundingClientRect").mockReturnValue({
       top: 700,
@@ -143,7 +143,7 @@ describe("Stack", () => {
       ...original(query),
       matches: query.includes("min-width"),
     })) as typeof window.matchMedia;
-    renderWithIntl(<Stack />, { locale: "pt" });
+    renderWithIntl(<Stack />, { locale: "pt-BR" });
     const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 
     await userEvent.click(

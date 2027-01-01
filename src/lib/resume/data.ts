@@ -11,9 +11,9 @@ import { languageTags } from "@/i18n/metadata";
 import type { LiveData } from "@/lib/live-data";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
-import pt from "@/messages/pt.json";
+import pt from "@/messages/pt-BR.json";
 
-const messages = { en, pt, es } as const;
+const messages = { en, "pt-BR": pt, es } as const;
 
 /** Address without the scheme, `www.` or a trailing slash. */
 export const bare = (url: string) =>

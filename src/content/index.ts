@@ -4,7 +4,7 @@ import { areas, cyclePhases, layers, stats } from "./about";
 import { experience, timelineYears } from "./career";
 import { en } from "./copy/en";
 import { es } from "./copy/es";
-import { pt } from "./copy/pt";
+import { pt } from "./copy/pt-BR";
 import { packages, references } from "./open-source";
 import { profile } from "./profile";
 import { projects } from "./projects";
@@ -17,7 +17,7 @@ import type {
   TechnologyData,
 } from "./types";
 
-const copies: Record<Locale, ContentCopy> = { en, pt, es };
+const copies: Record<Locale, ContentCopy> = { en, "pt-BR": pt, es };
 
 /** All content for a locale: neutral data merged with its translated copy. */
 export function getContent(locale: Locale) {

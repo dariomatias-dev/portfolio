@@ -60,7 +60,7 @@ Since visitors may speak English, Portuguese or Spanish, all content exists in t
 
 ## Features
 
-- Available in English, Portuguese and Spanish, with translated addresses such as `/en/projects/<slug>`, `/pt/projetos/<slug>` and `/es/proyectos/<slug>`.
+- Available in English, Portuguese and Spanish, with translated addresses such as `/en/projects/<slug>`, `/pt-BR/projetos/<slug>` and `/es/proyectos/<slug>`.
 - A PDF résumé in each language, at `/<locale>/resume.pdf`.
 - Accessible with a keyboard and screen readers, checked with axe on every change.
 - Open source numbers taken from GitHub and pub.dev. If either is down, the site still shows everything.

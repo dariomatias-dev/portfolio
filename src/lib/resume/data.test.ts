@@ -32,9 +32,9 @@ describe("bare", () => {
 
 describe("paths", () => {
   it("points to the résumé and the localized project routes", () => {
-    expect(resumePath("pt")).toBe("/pt/resume.pdf");
-    expect(projectUrl("go-pkg", "pt")).toBe(
-      `${profile.site}/pt/projetos/go-pkg`,
+    expect(resumePath("pt-BR")).toBe("/pt-BR/resume.pdf");
+    expect(projectUrl("go-pkg", "pt-BR")).toBe(
+      `${profile.site}/pt-BR/projetos/go-pkg`,
     );
   });
 });
@@ -52,7 +52,7 @@ describe("resumeData", () => {
   });
 
   it("dates the experience and the course in the reader's language", () => {
-    const pt = resumeData("pt", live, now);
+    const pt = resumeData("pt-BR", live, now);
     const en = resumeData("en", live, now);
 
     expect(en.experience.period).toBe("Mar 2024 – present");

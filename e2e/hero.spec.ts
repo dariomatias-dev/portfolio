@@ -30,7 +30,7 @@ test.describe("intro", () => {
     const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
 
-    await page.goto("/pt");
+    await page.goto("/pt-BR");
 
     await expect(page.locator(intro)).not.toBeAttached();
     await expect(

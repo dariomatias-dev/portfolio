@@ -62,7 +62,7 @@ describe("Projects", () => {
   );
 
   it("spells out how many highlights there are", () => {
-    renderWithIntl(<Projects />, { locale: "pt" });
+    renderWithIntl(<Projects />, { locale: "pt-BR" });
 
     expect(screen.getByText(/^Três destaques e o arquivo/)).toBeInTheDocument();
   });

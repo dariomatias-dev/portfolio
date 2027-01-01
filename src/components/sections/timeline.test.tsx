@@ -75,7 +75,7 @@ describe("Timeline", () => {
   });
 
   it("writes short months without dots, as in the Portuguese résumé", () => {
-    renderWithIntl(<Timeline />, { locale: "pt" });
+    renderWithIntl(<Timeline />, { locale: "pt-BR" });
 
     const contracts = screen.getByRole("list", { name: "Vínculos" });
     expect(
@@ -86,7 +86,7 @@ describe("Timeline", () => {
   });
 
   it("shows how far the course has come", () => {
-    renderWithIntl(<Timeline />, { locale: "pt" });
+    renderWithIntl(<Timeline />, { locale: "pt-BR" });
 
     expect(screen.getByText("99")).toBeInTheDocument();
     expect(screen.getByText("6º de 6 semestres")).toBeInTheDocument();

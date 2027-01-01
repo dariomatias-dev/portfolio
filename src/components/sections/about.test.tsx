@@ -41,7 +41,7 @@ describe("About", () => {
   });
 
   it("lists the registries the packages are published on", () => {
-    renderWithIntl(<About />, { locale: "pt" });
+    renderWithIntl(<About />, { locale: "pt-BR" });
 
     expect(
       screen.getByText("3 pacotes publicados em pub.dev e pkg.go.dev"),

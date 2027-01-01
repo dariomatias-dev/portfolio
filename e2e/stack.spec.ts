@@ -38,7 +38,7 @@ test.describe("stack", () => {
 
   test("focuses the search with the / shortcut", async ({ page, isMobile }) => {
     test.skip(isMobile, "Phones have no keyboard shortcut.");
-    await page.goto("/pt#stack");
+    await page.goto("/pt-BR#stack");
     await page.locator("section#stack h2").scrollIntoViewIfNeeded();
 
     const searchbox = page.getByRole("searchbox", {

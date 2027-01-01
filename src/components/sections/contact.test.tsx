@@ -24,7 +24,7 @@ beforeEach(() => {
   motionPrefs.reduce = false;
 });
 
-function setup(locale: "en" | "pt" | "es" = "en") {
+function setup(locale: "en" | "pt-BR" | "es" = "en") {
   const user = userEvent.setup();
   Object.defineProperty(navigator, "clipboard", {
     value: { writeText },
@@ -108,13 +108,13 @@ describe("Contact", () => {
       value: location,
       configurable: true,
     });
-    const user = setup("pt");
+    const user = setup("pt-BR");
 
     await act(async () => {
       await user.click(screen.getByRole("button", { name: /Copiar e-mail/ }));
     });
 
-    expect(location.href).toBe(mailto(getContent("pt").profile.mailSubject));
+    expect(location.href).toBe(mailto(getContent("pt-BR").profile.mailSubject));
     Object.defineProperty(window, "location", {
       value: original,
       configurable: true,

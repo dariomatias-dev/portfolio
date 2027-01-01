@@ -1,4 +1,4 @@
-import type messages from "@/messages/pt.json";
+import type messages from "@/messages/pt-BR.json";
 
 import type { Locale } from "./locales";
 

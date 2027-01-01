@@ -3,7 +3,7 @@ import { expect, test } from "./fixtures";
 test.describe("resume", () => {
   for (const [locale, file] of [
     ["en", "Dario-Matias-Resume.pdf"],
-    ["pt", "Dario-Matias-Curriculo.pdf"],
+    ["pt-BR", "Dario-Matias-Curriculo.pdf"],
     ["es", "Dario-Matias-Curriculum.pdf"],
   ] as const) {
     test(`serves the PDF in ${locale}`, async ({ request }) => {
@@ -17,10 +17,10 @@ test.describe("resume", () => {
   }
 
   test("is linked from the page in the reader's language", async ({ page }) => {
-    await page.goto("/pt");
+    await page.goto("/pt-BR");
 
     const links = page.getByRole("link", { name: /^Currículo/ });
-    await expect(links.first()).toHaveAttribute("href", "/pt/resume.pdf");
+    await expect(links.first()).toHaveAttribute("href", "/pt-BR/resume.pdf");
     expect(await links.count()).toBeGreaterThanOrEqual(2);
   });
 

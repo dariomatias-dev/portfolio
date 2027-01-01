@@ -28,7 +28,9 @@ describe("useFormatDate", () => {
   it("drops the dot from abbreviated months", () => {
     const { result } = renderHook(() => useFormatDate(), {
       wrapper: ({ children }) => (
-        <NextIntlClientProvider locale="pt">{children}</NextIntlClientProvider>
+        <NextIntlClientProvider locale="pt-BR">
+          {children}
+        </NextIntlClientProvider>
       ),
     });
 

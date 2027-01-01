@@ -10,7 +10,7 @@ import { getPathname } from "@/i18n/navigation";
 
 /**
  * The open project lives in the URL as its localized route
- * (`/en/projects/<slug>`, `/pt/projetos/<slug>`, `/es/proyectos/<slug>`): a
+ * (`/en/projects/<slug>`, `/pt-BR/projetos/<slug>`, `/es/proyectos/<slug>`): a
  * real page with its own title and share image, so the details sheet can be
  * linked, shared and reopened on reload. Opening pushes a history entry, so
  * the browser's Back button closes the sheet.

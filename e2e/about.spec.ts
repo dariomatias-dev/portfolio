@@ -14,7 +14,7 @@ test.describe("about", () => {
   });
 
   test("counts up to its numbers", async ({ page }) => {
-    await page.goto("/pt#about");
+    await page.goto("/pt-BR#about");
     const stats = page
       .getByRole("region", { name: "Sobre mim" })
       .locator("dl")

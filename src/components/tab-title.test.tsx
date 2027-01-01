@@ -28,7 +28,7 @@ function switchTab(away: boolean) {
 
 describe("TabTitle", () => {
   it("says goodbye a moment after the tab is left and restores it on return", () => {
-    renderWithIntl(<TabTitle />, { locale: "pt" });
+    renderWithIntl(<TabTitle />, { locale: "pt-BR" });
 
     switchTab(true);
     expect(document.title).toBe("Dário Matias | Portfolio");

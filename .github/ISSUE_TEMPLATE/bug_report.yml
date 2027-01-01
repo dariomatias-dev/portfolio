@@ -14,7 +14,7 @@ body:
     id: url
     attributes:
       label: Page URL
-      description: The exact page, including the language (/en, /pt or /es).
+      description: The exact page, including the language (/en, /pt-BR or /es).
       placeholder: https://dariomatias.dev/en
     validations:
       required: false

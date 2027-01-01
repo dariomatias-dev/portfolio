@@ -29,7 +29,7 @@ test.describe("details", () => {
     isMobile,
   }) => {
     test.skip(isMobile, "Phones have no arrow keys.");
-    await page.goto("/pt");
+    await page.goto("/pt-BR");
     const status = page.getByRole("status").filter({ hasText: "planta baixa" });
 
     await expect(async () => {

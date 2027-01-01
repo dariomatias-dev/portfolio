@@ -14,7 +14,7 @@ import {
 } from "./structured-data";
 
 const project = (slug: string) =>
-  getContent("pt").projects.find((p) => p.slug === slug)!;
+  getContent("pt-BR").projects.find((p) => p.slug === slug)!;
 
 describe("serialize", () => {
   it("keeps the content from closing the script tag", () => {
@@ -68,8 +68,8 @@ describe("graph", () => {
 
 describe("projectNodes", () => {
   it("describes the project with its links and a breadcrumb", () => {
-    const [work, crumbs] = projectNodes(project("sql-studio"), "pt");
-    const url = `${profile.site}/pt/projetos/sql-studio`;
+    const [work, crumbs] = projectNodes(project("sql-studio"), "pt-BR");
+    const url = `${profile.site}/pt-BR/projetos/sql-studio`;
 
     expect(work).toMatchObject({
       "@type": "CreativeWork",
@@ -83,7 +83,7 @@ describe("projectNodes", () => {
     expect(crumbs).toMatchObject({
       "@type": "BreadcrumbList",
       itemListElement: [
-        { position: 1, item: `${profile.site}/pt` },
+        { position: 1, item: `${profile.site}/pt-BR` },
         { position: 2, name: "SQL Studio", item: url },
       ],
     });
@@ -92,6 +92,6 @@ describe("projectNodes", () => {
   it("leaves out the links of a project that has none", () => {
     const bare = { ...project("sql-studio"), live: undefined, repo: undefined };
 
-    expect(projectNodes(bare, "pt")[0]).not.toHaveProperty("sameAs");
+    expect(projectNodes(bare, "pt-BR")[0]).not.toHaveProperty("sameAs");
   });
 });

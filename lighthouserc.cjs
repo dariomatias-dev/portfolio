@@ -9,7 +9,7 @@ module.exports = {
       startServerReadyPattern: "Ready",
       url: [
         "http://localhost:3100/en",
-        "http://localhost:3100/pt/projetos/sql-studio",
+        "http://localhost:3100/pt-BR/projetos/sql-studio",
       ],
       numberOfRuns: 3,
       settings: {

@@ -3,7 +3,7 @@ import type { Locale } from "@/i18n/locales";
 import type { ProjectSlug } from "../types";
 import { en } from "./en";
 import { es } from "./es";
-import { pt } from "./pt";
+import { pt } from "./pt-BR";
 
 export type { ResumeCopy, ResumeProject } from "./types";
 
@@ -20,6 +20,6 @@ export const resumeProjects = [
   "flutter-guide",
 ] as const satisfies readonly ProjectSlug[];
 
-const copies = { en, pt, es } as const;
+const copies = { en, "pt-BR": pt, es } as const;
 
 export const getResumeCopy = (locale: Locale) => copies[locale];

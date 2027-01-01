@@ -15,7 +15,7 @@ afterEach(() => {
 
 async function renderAt(
   iso: string,
-  locale: "en" | "pt" | "es" = "en",
+  locale: "en" | "pt-BR" | "es" = "en",
   showPlace?: boolean,
 ) {
   vi.setSystemTime(new Date(iso));
@@ -44,7 +44,7 @@ describe("LocalTime", () => {
   });
 
   it("flags the night", async () => {
-    const clock = await renderAt("2026-12-06T02:00:00Z", "pt");
+    const clock = await renderAt("2026-12-06T02:00:00Z", "pt-BR");
 
     expect(screen.getByText("☾")).toBeInTheDocument();
     expect(clock.getAttribute("title")).toContain(

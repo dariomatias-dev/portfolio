@@ -12,12 +12,12 @@ const site = "https://dariomatias.dev";
 
 describe("localizedUrl", () => {
   it("prefixes the home page with the locale", () => {
-    expect(localizedUrl("/", "pt")).toBe(`${site}/pt`);
+    expect(localizedUrl("/", "pt-BR")).toBe(`${site}/pt-BR`);
   });
 
   it.each([
     ["en", "/en/projects/sql-studio"],
-    ["pt", "/pt/projetos/sql-studio"],
+    ["pt-BR", "/pt-BR/projetos/sql-studio"],
     ["es", "/es/proyectos/sql-studio"],
   ] as const)("translates project paths for %s", (locale, path) => {
     const href = {
@@ -35,9 +35,9 @@ describe("alternates", () => {
   });
 
   it("lists every locale and defaults to English", () => {
-    expect(alternates("/", "pt").languages).toEqual({
+    expect(alternates("/", "pt-BR").languages).toEqual({
       en: `${site}/en`,
-      "pt-BR": `${site}/pt`,
+      "pt-BR": `${site}/pt-BR`,
       es: `${site}/es`,
       "x-default": `${site}/en`,
     });

@@ -16,9 +16,12 @@ test.describe("layout", () => {
     await page.goto("/en");
     if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
 
-    await page.getByRole("link", { name: "Português" }).first().click();
+    await page
+      .getByRole("link", { name: "Português (Brasil)" })
+      .first()
+      .click();
 
-    await expect(page).toHaveURL(/\/pt$/);
+    await expect(page).toHaveURL(/\/pt-BR$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.getByRole("contentinfo")).toContainText("Voltar ao topo");
   });

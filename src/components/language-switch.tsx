@@ -10,7 +10,11 @@ import { languageTags } from "@/i18n/metadata";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-const names = { en: "English", pt: "Português", es: "Español" } as const;
+const names = {
+  en: "English",
+  "pt-BR": "Português (Brasil)",
+  es: "Español",
+} as const;
 
 /**
  * Links to the current page in every locale. Links rather than buttons, so

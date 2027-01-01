@@ -68,7 +68,7 @@ describe("greet", () => {
 
 describe("EasterEggs", () => {
   it("greets in the console in the reader's language", () => {
-    renderWithIntl(<EasterEggs />, { locale: "pt" });
+    renderWithIntl(<EasterEggs />, { locale: "pt-BR" });
 
     const text = log().mock.calls.flat().join("\n");
     expect(text).toContain("Olá, dev.");

@@ -11,7 +11,7 @@ const read = async (page: Page) =>
 
 test.describe("structured data", () => {
   test("describes the person on the home page", async ({ page }) => {
-    await page.goto("/pt");
+    await page.goto("/pt-BR");
 
     const types = (await read(page))["@graph"].map((n) => n["@type"]);
     expect(types).toEqual(["WebSite", "Person", "ProfilePage"]);

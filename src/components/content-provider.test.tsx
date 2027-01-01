@@ -12,7 +12,7 @@ function Role() {
 describe("ContentProvider", () => {
   it("gives the content of one language to the components below", () => {
     render(
-      <ContentProvider content={serializeContent(getContent("pt"))}>
+      <ContentProvider content={serializeContent(getContent("pt-BR"))}>
         <Role />
       </ContentProvider>,
     );
@@ -29,7 +29,7 @@ describe("ContentProvider", () => {
     error.mockRestore();
   });
 
-  it.each(["en", "pt", "es"] as const)(
+  it.each(["en", "pt-BR", "es"] as const)(
     "has %s content that survives the trip from the server",
     (locale) => {
       const content = serializeContent(getContent(locale));

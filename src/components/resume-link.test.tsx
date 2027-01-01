@@ -8,7 +8,7 @@ import { ResumeLink } from "./resume-link";
 describe("ResumeLink", () => {
   it.each([
     ["en", "Résumé (PDF) (opens in a new tab)"],
-    ["pt", "Currículo (PDF) (abre em nova aba)"],
+    ["pt-BR", "Currículo (PDF) (abre em nova aba)"],
     ["es", "Currículum (PDF) (se abre en una pestaña nueva)"],
   ] as const)("opens the %s résumé in a new tab", (locale, name) => {
     renderWithIntl(<ResumeLink className="label-mono" />, { locale });
@@ -23,7 +23,7 @@ describe("ResumeLink", () => {
     ["short", "Currículo PDF"],
     ["long", "Currículo em PDF"],
   ] as const)("uses the %s label", (label, text) => {
-    renderWithIntl(<ResumeLink label={label} />, { locale: "pt" });
+    renderWithIntl(<ResumeLink label={label} />, { locale: "pt-BR" });
 
     expect(screen.getByRole("link")).toHaveTextContent(text);
   });
